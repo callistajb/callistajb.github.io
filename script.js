@@ -248,186 +248,126 @@
   const stories = {
     freshia: {
       en: {
-        kicker: 'Cross-Platform Mobile · AI · Live App (2026)',
+        kicker: 'Cross-Platform Mobile · AI (2026)',
         title: 'FRESHIA',
-        role: 'Full-Stack Architecture, AI Proxy Routes, Offline-First State & EAS Hosting',
+        role: 'Full-Stack Architecture, AI Integration & Deployment',
         summary:
-          'FRESHIA started from an everyday frustration: buying fresh fruit, forgetting about it in the fridge, and letting it spoil. Built with React Native & Expo SDK 58, it scans fruit freshness via Gemini Vision and Roboflow, tracks shelf life offline-first, and recommends recipes.',
+          'FRESHIA started from a simple everyday problem: buying fresh fruit, forgetting about it in the fridge, and letting it spoil. Built with React Native and Expo, it helps check freshness with AI, keep track of shelf life offline-first, and suggest recipes.',
         points: [
-          'Built 4 authenticated server API routes connecting Gemini Vision, Roboflow, and Cloudinary with zero client-side secret leaks.',
-          'Engineered Hybrid Offline-First storage with AsyncStorage and Firebase (Auth & Firestore) so users can inspect inventory without internet.',
-          'Verified reliability with 18/18 automated tests passing (80.17% coverage), 0 TypeScript errors, and live deployment on Expo Hosting.'
+          'Connected AI vision analysis safely through authenticated server API routes.',
+          'Built offline-first inventory tracking with AsyncStorage and Firebase.',
+          'Shipped a live cross-platform app hosted on Expo.'
         ],
         urlLabel: 'Open Live App →',
         url2Label: 'View on GitHub →'
       },
       id: {
-        kicker: 'Mobile Cross-Platform · AI · Live App (2026)',
+        kicker: 'Mobile Cross-Platform · AI (2026)',
         title: 'FRESHIA',
-        role: 'Arsitektur Full-Stack, Rute Proxy AI, Offline-First & EAS Hosting',
+        role: 'Arsitektur Full-Stack, Integrasi AI & Deployment',
         summary:
-          'FRESHIA lahir dari masalah sehari-hari: membeli buah segar lalu lupa hingga terbuang. Dibangun dengan React Native & Expo SDK 58, aplikasi ini mengecek kesegaran buah memakai Gemini Vision dan Roboflow, memantau masa simpan secara offline-first, dan menyarankan resep.',
+          'FRESHIA lahir dari masalah sehari-hari: membeli buah segar lalu lupa hingga terbuang. Dibangun dengan React Native dan Expo, aplikasi ini membantu mengecek kesegaran dengan AI, memantau masa simpan secara offline-first, dan memberi rekomendasi resep.',
         points: [
-          'Membangun 4 rute API server terautentikasi yang menghubungkan Gemini Vision, Roboflow, dan Cloudinary tanpa kebocoran kunci rahasia di sisi klien.',
-          'Merancang penyimpanan Hybrid Offline-First dengan AsyncStorage dan Firebase (Auth & Firestore) agar data tetap dapat diakses tanpa internet.',
-          'Lulus 18/18 tes otomatis (cakupan 80,17%), 0 error TypeScript, dan sudah tayang langsung di Expo Hosting.'
+          'Menghubungkan analisis AI vision secara aman melalui rute API server terautentikasi.',
+          'Membangun pencatatan stok offline-first dengan AsyncStorage dan Firebase.',
+          'Menayangkan aplikasi cross-platform yang bisa langsung dicoba di Expo.'
         ],
         urlLabel: 'Buka Aplikasi Live →',
         url2Label: 'Lihat di GitHub →'
       },
-      tags: ['React Native', 'Expo SDK 58', 'TypeScript', 'Firebase', 'Gemini Vision', 'Roboflow', 'Cloudinary'],
+      tags: ['React Native', 'Expo', 'TypeScript', 'Firebase', 'Gemini Vision'],
       url: 'https://freshia.expo.app',
       url2: 'https://github.com/callistajb/freshia'
     },
-    lampbond: {
+    otomatch: {
       en: {
-        kicker: 'Enterprise Operations · UI/UX & Automation (2026 – Present)',
-        title: 'PT Lampbond Ops Suite (WMS, SFA & MSM)',
-        role: 'Sole In-House Application Developer (Internship → Full Role)',
+        kicker: 'UI/UX & Android · ML (2025)',
+        title: 'OtoMatch',
+        role: 'UI/UX Designer & Android Developer',
         summary:
-          'A suite of three interconnected operational applications — Warehouse Management (WMS), Sales Force Automation (SFA), and Stock Monitoring Module (MSM) — supporting 350+ lighting & wiring SKUs across 8 Indonesian regions.',
+          'A car marketplace concept that makes comparing vehicles calm and straightforward — designed from a high-fidelity Figma prototype and built in native Kotlin with a Python recommendation backend.',
         points: [
-          'Achieved 71% higher perceived ease-of-use and 100% form-clarity approval in SFA field-user surveys by redesigning repetitive forms into a Smart Looping retention model (62.9% user-workflow preference).',
-          'Digitalized Inbound, Inventory, and Outbound warehouse flows with tabbed views, color-coded visual statuses, dynamic location dropdowns, and QR/barcode scan validation.',
-          'Engineered automated cross-period running-balance bots, outlet-level stock cards, role-based security filters, period-based edit locks, and instant PDF delivery notes.'
+          'Designed a high-fidelity Figma prototype focused on clear comparisons and clean navigation.',
+          'Built the native Android app using Kotlin and Android Studio.',
+          'Connected the app to a Python ML service for tailored car suggestions.'
         ],
-        urlLabel: 'View on LinkedIn →'
+        urlLabel: 'View on GitHub →'
       },
       id: {
-        kicker: 'Operasional Enterprise · UI/UX & Otomatisasi (2026 – Sekarang)',
-        title: 'PT Lampbond Ops Suite (WMS, SFA & MSM)',
-        role: 'Sole In-House Application Developer (Magang → Posisi Penuh)',
+        kicker: 'UI/UX & Android · ML (2025)',
+        title: 'OtoMatch',
+        role: 'UI/UX Designer & Android Developer',
         summary:
-          'Rangkaian tiga aplikasi operasional terintegrasi — Warehouse Management (WMS), Sales Force Automation (SFA), dan Stock Monitoring Module (MSM) — yang menopang 350+ SKU perangkat pencahayaan di 8 wilayah Indonesia.',
+          'Konsep marketplace mobil yang membuat perbandingan kendaraan terasa ringkas — dirancang mulai dari prototipe Figma high-fidelity lalu dibangun dengan Kotlin native dan backend rekomendasi Python.',
         points: [
-          'Meraih 71% peningkatan kemudahan pakai dan 100% persetujuan kejelasan form dalam survei lapangan SFA lewat desain ulang model Smart Looping (pilihan 62,9% pengguna).',
-          'Mendigitalisasi alur Inbound, Inventory, dan Outbound gudang dengan tampilan tab, indikator status berwarna, dropdown lokasi dinamis, dan validasi scan QR/barcode.',
-          'Membangun bot saldo berjalan lintas periode, kartu stok per outlet, filter keamanan berbasis peran, kunci edit periode, serta surat jalan PDF otomatis.'
+          'Merancang prototipe Figma high-fidelity yang menonjolkan navigasi bersih dan perbandingan yang jelas.',
+          'Membangun aplikasi Android native menggunakan Kotlin dan Android Studio.',
+          'Menghubungkan aplikasi dengan layanan Python ML untuk rekomendasi kendaraan.'
         ],
-        urlLabel: 'Lihat di LinkedIn →'
+        urlLabel: 'Lihat di GitHub →'
       },
-      tags: ['Google AppSheet', 'Google Apps Script', 'Google Sheets', 'Usability Surveys', 'QR/Barcode', 'PDF Automation'],
-      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/'
+      tags: ['Figma', 'Kotlin', 'Android', 'Python ML'],
+      url: 'https://github.com/callistajb/C_OtoMatch'
     },
     dnp: {
       en: {
-        kicker: 'Full-Stack Web · B2B E-Commerce (2024 – 2025)',
+        kicker: 'Full-Stack Web · University Project (2024 – 2025)',
         title: 'PT Dua Naga Perkasa',
-        role: 'Project Leader & Full-Stack Developer (Team of 7)',
+        role: 'Project Leader & Full-Stack Developer',
         summary:
-          'Led a 7-student team to design, develop, and deploy a full-stack B2B e-commerce platform for an industrial bolt and nut distributor, improving catalog accessibility and streamlining customer inquiries.',
+          'Led a 7-student university team to design and build an online store website for a local hardware distributor, making product browsing and ordering much simpler.',
         points: [
-          'Designed the end-to-end UI/UX flow and 5+ responsive web pages in Figma.',
-          'Built back-end and front-end features with Laravel, PHP, MySQL, and HTML/CSS including a functional WhatsApp API integration for direct order placement.',
-          'Provided 2+ months of solo post-project maintenance, resulting in smooth client adoption.'
+          'Designed the UI/UX flow and responsive pages in Figma.',
+          'Built storefront and catalog features with Laravel, PHP, MySQL, and WhatsApp ordering.',
+          'Guided the team from design through deployment.'
         ],
         urlLabel: 'View on GitHub →'
       },
       id: {
-        kicker: 'Web Full-Stack · E-Commerce B2B (2024 – 2025)',
+        kicker: 'Web Full-Stack · Proyek Kampus (2024 – 2025)',
         title: 'PT Dua Naga Perkasa',
-        role: 'Project Leader & Full-Stack Developer (Tim 7 Mahasiswa)',
+        role: 'Project Leader & Full-Stack Developer',
         summary:
-          'Memimpin tim beranggotakan 7 mahasiswa untuk merancang, mengembangkan, dan men-deploy platform e-commerce B2B bagi distributor baut dan mur industri agar katalog mudah diakses dan pemesanan lebih cepat.',
+          'Memimpin tim kampus beranggotakan 7 mahasiswa untuk merancang dan membangun website toko online agar pencarian katalog dan pemesanan jadi lebih mudah.',
         points: [
-          'Merancang alur UI/UX menyeluruh serta 5+ halaman web responsif di Figma.',
-          'Membangun fitur back-end dan front-end dengan Laravel, PHP, MySQL, dan HTML/CSS termasuk integrasi WhatsApp API untuk pemesanan langsung.',
-          'Menangani pemeliharaan pascaproyek secara mandiri selama 2+ bulan hingga diadopsi penuh oleh klien.'
+          'Merancang alur UI/UX serta halaman responsif di Figma.',
+          'Membangun katalog dan alur pemesanan dengan Laravel, PHP, MySQL, dan integrasi WhatsApp.',
+          'Mengkoordinasikan tim dari tahap desain hingga peluncuran.'
         ],
         urlLabel: 'Lihat di GitHub →'
       },
-      tags: ['Figma', 'Laravel', 'PHP', 'MySQL', 'HTML5 & CSS3', 'WhatsApp API'],
+      tags: ['Figma', 'Laravel', 'PHP', 'MySQL', 'HTML5 & CSS3'],
       url: 'https://github.com/callistajb/PT-Dua-Naga-Perkasa'
-    },
-    otomatch: {
-      en: {
-        kicker: 'Mobile · UI/UX & Machine Learning (2025)',
-        title: 'OtoMatch',
-        role: 'UI/UX Designer, Android Developer & ML Integration',
-        summary:
-          'A C2C car marketplace Android app that turns comparing dozens of vehicle specs into a calm, guided experience — starting from a high-fidelity Figma prototype and powered by a Python ML recommendation service.',
-        points: [
-          'Crafted a high-fidelity Figma prototype focused on clear vehicle comparisons and frictionless browsing.',
-          'Built the native Android client in Kotlin (Android Studio / Gradle KTS).',
-          'Connected the client with a Python machine learning service (OtoMatch_ML) for tailored car matching.'
-        ],
-        urlLabel: 'View on GitHub →'
-      },
-      id: {
-        kicker: 'Mobile · UI/UX & Machine Learning (2025)',
-        title: 'OtoMatch',
-        role: 'UI/UX Designer, Android Developer & Integrasi ML',
-        summary:
-          'Aplikasi marketplace mobil C2C di Android yang membuat perbandingan spesifikasi kendaraan terasa sederhana — dimulai dari prototipe Figma high-fidelity hingga integrasi layanan rekomendasi Python ML.',
-        points: [
-          'Merancang prototipe Figma high-fidelity yang menonjolkan perbandingan mobil yang jelas dan navigasi ringan.',
-          'Membangun aplikasi Android native menggunakan Kotlin (Android Studio / Gradle KTS).',
-          'Menghubungkan klien Android dengan layanan Machine Learning Python (OtoMatch_ML) untuk rekomendasi personal.'
-        ],
-        urlLabel: 'Lihat di GitHub →'
-      },
-      tags: ['Figma', 'Kotlin', 'Android Studio', 'Python ML', 'Gradle KTS'],
-      url: 'https://github.com/callistajb/C_OtoMatch'
     },
     beachquest: {
       en: {
         kicker: 'Virtual Reality · Interactive 3D (2026)',
         title: 'Beach Quest VR',
-        role: 'VR Developer & Cross-Target Builder',
+        role: 'VR Developer',
         summary:
-          'An interactive 3D coastal conservation VR game built in Unity (C#) that encourages environmental awareness through tactile hand-tracked beach clean-up mechanics.',
+          'An interactive 3D beach clean-up VR game built in Unity (C#) to encourage coastal conservation through tactile hand-tracking interactions.',
         points: [
-          'Implemented natural VR grabbing, sorting, and interaction physics using Unity XR Interaction Toolkit & XR Hands.',
-          'Configured cross-target production builds for both Windows PC 64-bit (.exe) and Meta Quest / Android VR (.apk, ARM64/IL2CPP).',
-          'Focused on comfort-first spatial UI and clear visual feedback inside VR.'
+          'Implemented natural grabbing and sorting mechanics with Unity XR Interaction Toolkit & XR Hands.',
+          'Built cross-target releases for both Windows PC and Meta Quest VR headsets.',
+          'Focused on comfortable spatial UI and clear visual feedback.'
         ],
-        urlLabel: 'Visit GitHub Profile →'
+        urlLabel: 'Visit GitHub →'
       },
       id: {
         kicker: 'Virtual Reality · 3D Interaktif (2026)',
         title: 'Beach Quest VR',
-        role: 'VR Developer & Cross-Target Builder',
+        role: 'VR Developer',
         summary:
-          'Game VR konservasi pantai 3D interaktif yang dibangun dengan Unity (C#) untuk mendorong kepedulian lingkungan melalui mekanik bersih-bersih pantai berbasis interaksi tangan.',
+          'Game VR bersih-bersih pantai 3D interaktif yang dibangun dengan Unity (C#) untuk mendorong kepedulian lingkungan lewat interaksi tangan yang natural.',
         points: [
-          'Mengimplementasikan mekanik mengambil dan memilah objek VR menggunakan Unity XR Interaction Toolkit & XR Hands.',
-          'Menyiapkan build lintas platform untuk Windows PC 64-bit (.exe) dan Meta Quest / Android VR (.apk, ARM64/IL2CPP).',
-          'Merancang antarmuka spasial VR yang nyaman di mata dengan umpan balik visual yang jelas.'
+          'Mengimplementasikan mekanik mengambil dan memilah objek dengan Unity XR Interaction Toolkit & XR Hands.',
+          'Menyiapkan build lintas platform untuk Windows PC dan Meta Quest VR.',
+          'Merancang antarmuka spasial VR yang nyaman dilihat.'
         ],
-        urlLabel: 'Kunjungi Profil GitHub →'
+        urlLabel: 'Kunjungi GitHub →'
       },
-      tags: ['Unity (C#)', 'XR Interaction Toolkit', 'XR Hands', 'Meta Quest VR', 'ARM64 / IL2CPP'],
+      tags: ['Unity (C#)', 'XR Hands', 'Meta Quest VR'],
       url: 'https://github.com/callistajb'
-    },
-    security: {
-      en: {
-        kicker: 'AI in Cybersecurity · Cloud Security Analysis (2026)',
-        title: 'Phishing URL Detection & Cloud Security',
-        role: 'ML & Security Analyst (Team of 5)',
-        summary:
-          'A data-driven cybersecurity study analyzing 234K+ phishing URLs with Python, Scikit-learn, and Optuna — grounded in the real-world 0ktapus/Twilio social-engineering incident.',
-        points: [
-          'Trained and tuned phishing-detection models on 234K+ URLs using Scikit-learn and Optuna hyperparameter optimization.',
-          'Authored a 5×5 security risk register and Defense-in-Depth architecture aligned with OWASP and NIST AI RMF.',
-          'Translated technical threat findings into clear, actionable mitigation controls.'
-        ],
-        urlLabel: 'View on LinkedIn →'
-      },
-      id: {
-        kicker: 'AI dalam Keamanan Siber · Analisis Cloud Security (2026)',
-        title: 'Deteksi URL Phishing & Keamanan Cloud',
-        role: 'Analis ML & Keamanan Siber (Tim 5 Orang)',
-        summary:
-          'Studi keamanan siber berbasis data yang menganalisis 234.000+ URL phishing dengan Python, Scikit-learn, dan Optuna — merujuk pada studi kasus insiden 0ktapus/Twilio.',
-        points: [
-          'Melatih dan mengoptimalkan model deteksi phishing pada 234.000+ URL menggunakan Scikit-learn dan Optuna.',
-          'Menyusun risk register 5×5 dan arsitektur Defense-in-Depth yang selaras dengan standar OWASP dan NIST AI RMF.',
-          'Merangkum temuan ancaman teknis menjadi langkah mitigasi yang jelas dan dapat diterapkan.'
-        ],
-        urlLabel: 'Lihat di LinkedIn →'
-      },
-      tags: ['Python', 'Scikit-learn', 'Optuna', 'OWASP', 'NIST AI RMF', 'Risk Register'],
-      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/'
     }
   };
 
@@ -473,21 +413,6 @@
       openStory(card.getAttribute('data-story'));
     });
   });
-
-  /* ---------- Resume Modal ---------- */
-  const resumeModal = document.getElementById('resumeModal');
-  document.querySelectorAll('[data-open-resume]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (resumeModal) {
-        resumeModal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
-
-  const printBtn = document.getElementById('printResumeBtn');
-  if (printBtn) printBtn.addEventListener('click', () => window.print());
 
   function closeModals() {
     document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
