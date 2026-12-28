@@ -63,11 +63,42 @@
     });
   }
 
+  /* ---------- Sliding Liquid Glass Pill Indicator ---------- */
+  function createSlidingPill(container, itemSelector) {
+    if (!container) return () => {};
+    const pill = document.createElement('span');
+    pill.className = 'liquid-pill-indicator';
+    pill.setAttribute('aria-hidden', 'true');
+    container.prepend(pill);
+
+    function update() {
+      const active = container.querySelector(itemSelector + '.active');
+      if (!active || window.getComputedStyle(container).flexDirection === 'column') {
+        pill.style.opacity = '0';
+        return;
+      }
+      const cRect = container.getBoundingClientRect();
+      const aRect = active.getBoundingClientRect();
+      pill.style.width = aRect.width + 'px';
+      pill.style.height = aRect.height + 'px';
+      pill.style.transform = `translate(${aRect.left - cRect.left}px, ${aRect.top - cRect.top}px)`;
+      pill.style.opacity = '1';
+    }
+
+    window.addEventListener('resize', update);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(update);
+    }
+    requestAnimationFrame(update);
+    return update;
+  }
+
   /* ---------- Navbar Scroll, Reading Progress & Active Section ---------- */
   const navbar = document.getElementById('navbar');
   const scrollProgress = document.getElementById('scrollProgress');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
+  const updateNavPill = createSlidingPill(document.getElementById('navLinks'), '.nav-link');
 
   function handleScroll() {
     const y = window.scrollY;
@@ -86,6 +117,7 @@
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === '#' + current);
     });
+    updateNavPill();
   }
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
@@ -232,10 +264,13 @@
   /* ---------- Project Filter ---------- */
   const filterTabs = document.querySelectorAll('.filter-tab');
   const workCards = document.querySelectorAll('.work-card');
+  const updateFilterPill = createSlidingPill(document.querySelector('.filter-tabs'), '.filter-tab');
+
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       filterTabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
+      updateFilterPill();
       const f = tab.getAttribute('data-filter');
       workCards.forEach((card) => {
         const match = f === 'all' || card.getAttribute('data-category') === f;
@@ -243,6 +278,15 @@
       });
     });
   });
+
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      requestAnimationFrame(() => {
+        updateNavPill();
+        updateFilterPill();
+      });
+    });
+  }
 
   /* ---------- Bilingual Project Story Modal ---------- */
   const stories = {
