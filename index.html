@@ -1,683 +1,660 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Callista Jasmine Bandono — Full-Stack Developer portfolio — projects, skills, and contact information.">
-<meta name="theme-color" content="#0D1117">
-<title>Callista Jasmine Bandono — Full-Stack Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.15.1/devicon.min.css">
-<style>
-  :root, [data-theme="dark"] {
-    --bg: #0D1117;
-    --glass-bg: rgba(255,255,255,0.045);
-    --glass-bg-strong: rgba(255,255,255,0.07);
-    --glass-border: rgba(255,255,255,0.1);
-    --text-primary: #E6EDF3;
-    --text-secondary: #8B949E;
-    --gold: #E3B341;
-    --teal: #39D3BB;
-    --pink: #F778BA;
-    --blue: #58A6FF;
-    --blob-opacity: 0.28;
-    --spot-color: rgba(255,255,255,0.07);
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-    --container: 1200px;
-    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Callista Jasmine Bandono (Kelly) — Application Developer, Full-Stack & Mobile Engineer from Tangerang, Indonesia. Explore projects, technical skills, experience, and contact information.">
+  <meta name="author" content="Callista Jasmine Bandono">
+  <meta name="theme-color" content="#060913">
+  <meta property="og:title" content="Callista Jasmine Bandono — Application & Full-Stack Developer">
+  <meta property="og:description" content="Interactive Liquid Glass portfolio showcasing full-stack web, mobile (Kotlin & React Native), AI pipeline, and enterprise system projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://callistajb.github.io/">
+  <title>Callista Jasmine Bandono — Application &amp; Full-Stack Developer</title>
 
-  [data-theme="light"] {
-    --bg: #F6F8FA;
-    --glass-bg: rgba(255,255,255,0.55);
-    --glass-bg-strong: rgba(255,255,255,0.78);
-    --glass-border: rgba(31,35,40,0.09);
-    --text-primary: #1F2328;
-    --text-secondary: #57606A;
-    --gold: #9A6700;
-    --teal: #0F7B6C;
-    --pink: #BF3989;
-    --blue: #0969DA;
-    --blob-opacity: 0.16;
-    --spot-color: rgba(13,17,23,0.05);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-body);
-    background: var(--bg);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    line-height: 1.65;
-    transition: background-color 0.4s ease, color 0.4s ease;
-  }
-  a { color: inherit; }
-  img, svg { display: block; }
-
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--teal);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  /* ---------- Background ambience ---------- */
-  .bg-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: var(--blob-opacity); will-change: transform; transition: opacity 0.4s ease; }
-  .blob-1 { width: 480px; height: 480px; background: var(--gold); top: -120px; left: -100px; animation: float1 22s ease-in-out infinite; }
-  .blob-2 { width: 420px; height: 420px; background: var(--blue); top: 35%; right: -160px; animation: float2 26s ease-in-out infinite; }
-  .blob-3 { width: 460px; height: 460px; background: var(--pink); bottom: -160px; left: 15%; animation: float3 24s ease-in-out infinite; }
-  .blob-4 { width: 360px; height: 360px; background: var(--teal); top: 65%; left: 55%; animation: float1 19s ease-in-out infinite reverse; }
-
-  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(60px,40px); } }
-  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,60px); } }
-  @keyframes float3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-50px); } }
-
-  /* Ambient sparkles (JS-generated) */
-  .sparkle {
-    position: absolute;
-    width: 3px; height: 3px;
-    background: var(--sparkle-color, var(--teal));
-    border-radius: 50%;
-    box-shadow: 0 0 6px 1px var(--sparkle-color, var(--teal));
-    animation: twinkle 4s ease-in-out infinite;
-    opacity: 0;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(0.4); }
-    50% { opacity: 0.85; transform: scale(1); }
-  }
-
-  /* Sparkles are a dark-mode-only accent */
-  [data-theme="light"] .sparkle { display: none; }
-
-  /* Custom interactive cursor — fine-pointer devices only, respects reduced motion */
-  .cursor-dot, .cursor-ring { display: none; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    * { cursor: none; }
-    .cursor-dot, .cursor-ring {
-      display: block;
-      position: fixed;
-      top: 0; left: 0;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    }
-    .cursor-dot { width: 8px; height: 8px; background: var(--pink); }
-    .cursor-ring { width: 34px; height: 34px; border: 1.5px solid var(--teal); }
-    .cursor-dot.active, .cursor-ring.active { opacity: 1; }
-    .cursor-ring.hovering { width: 58px; height: 58px; border-color: var(--pink); background: rgba(247,120,186,0.08); }
-  }
-
-  /* Cursor-tracking spotlight on glass surfaces */
-  .skill-card::before, .project-card::before, .code-window::before, .contact-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-  .skill-card:hover::before, .project-card:hover::before, .code-window:hover::before, .contact-card:hover::before {
-    opacity: 1;
-  }
-
-  /* ---------- Shared: code window component ---------- */
-  .code-window {
-    position: relative;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    transition: background-color 0.4s ease, border-color 0.4s ease;
-  }
-  .window-bar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 13px 20px;
-    background: rgba(127,127,127,0.06);
-    border-bottom: 1px solid var(--glass-border);
-  }
-  .window-dots { display: flex; gap: 7px; flex-shrink: 0; }
-  .dot { width: 11px; height: 11px; border-radius: 50%; }
-  .dot.red { background: #FF5F56; }
-  .dot.yellow { background: #FFBD2E; }
-  .dot.green { background: #27C93F; }
-  .window-title { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
-  .window-body {
-    padding: 26px 28px;
-    font-family: var(--font-mono);
-    font-size: 0.92rem;
-    line-height: 1.9;
-    overflow-x: auto;
-  }
-  .code-line { white-space: pre-wrap; word-break: break-word; }
-  .code-line.indent { padding-left: 24px; }
-  .kw { color: var(--pink); }
-  .var { color: var(--blue); }
-  .key { color: var(--gold); }
-  .str { color: var(--teal); }
-  .prompt { color: var(--pink); font-weight: 600; }
-  .comment { color: var(--text-secondary); font-style: italic; opacity: 0.75; }
-  .inline-h1 { display: inline; font: inherit; margin: 0; font-weight: inherit; }
-
-  .cursor {
-    display: inline-block;
-    width: 8px;
-    height: 1em;
-    background: var(--teal);
-    margin-left: 3px;
-    animation: blink 1s step-end infinite;
-    vertical-align: text-bottom;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  /* ---------- Nav ---------- */
-  .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 22px 0; transition: var(--transition); }
-  .navbar.scrolled { background: rgba(127,127,127,0.12); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); padding: 14px 0; }
-  .nav-container { max-width: var(--container); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; text-decoration: none; color: var(--text-primary); }
-  .logo-bracket { color: var(--gold); }
-  .nav-links { display: flex; gap: 34px; list-style: none; }
-  .nav-link { color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: var(--transition); position: relative; }
-  .nav-link.active, .nav-link:hover { color: var(--text-primary); }
-  .nav-link.active::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 2px; background: var(--teal); border-radius: 2px; }
-  .nav-actions { display: flex; align-items: center; gap: 12px; }
-
-  .theme-toggle {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--glass-bg); border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--text-primary); cursor: pointer; transition: var(--transition);
-    flex-shrink: 0; padding: 0;
-  }
-  .theme-toggle:hover { border-color: var(--teal); color: var(--teal); }
-  .icon-sun { display: none; }
-  .icon-moon { display: block; }
-  [data-theme="light"] .icon-sun { display: block; }
-  [data-theme="light"] .icon-moon { display: none; }
-
-  .menu-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; z-index: 1001; padding: 6px; }
-  .menu-toggle span { width: 24px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: var(--transition); }
-  .menu-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-toggle.active span:nth-child(2) { opacity: 0; }
-  .menu-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  /* ---------- Hero ---------- */
-  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 140px 24px 60px; position: relative; }
-  .hero-content { max-width: 660px; width: 100%; text-align: center; }
-  .hero-window, .hero-tagline, .hero-buttons, .hero-socials { opacity: 0; animation: fadeInUp 0.8s ease forwards; }
-  .hero-window { animation-delay: 0.1s; text-align: left; margin-bottom: 36px; }
-  .hero-tagline { animation-delay: 0.45s; color: var(--text-secondary); font-size: 1.08rem; max-width: 520px; margin: 0 auto 36px; }
-  .hero-buttons { animation-delay: 0.6s; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-  .hero-socials { animation-delay: 0.75s; display: flex; gap: 14px; justify-content: center; }
-  @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-
-  .btn { padding: 14px 30px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); will-change: transform; }
-  .btn-primary { background: var(--pink); color: #0D1117; }
-  .btn-primary:hover { background: var(--teal); box-shadow: 0 10px 28px rgba(57,211,187,0.3); }
-  .btn-secondary { background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: var(--text-primary); }
-  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
-
-  .social-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text-primary); transition: var(--transition); }
-  .social-icon:hover { background: var(--pink); color: #0D1117; transform: translateY(-4px); }
-
-  .scroll-indicator { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--text-secondary); animation: bounce 2s infinite; }
-  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
-
-  /* ---------- Sections ---------- */
-  .section { padding: 110px 24px; max-width: var(--container); margin: 0 auto; }
-  .section-header { text-align: center; margin-bottom: 56px; }
-  .eyebrow { font-family: var(--font-mono); font-size: 0.85rem; color: var(--teal); margin-bottom: 14px; }
-  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; color: var(--text-primary); }
-
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* About */
-  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
-  .about-text p { color: var(--text-secondary); font-size: 1.03rem; margin-bottom: 20px; }
-  .about-text p:last-child { margin-bottom: 0; }
-
-  /* Skills */
-  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .skill-card { position: relative; overflow: hidden; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 16px; padding: 26px 14px; text-align: center; transition: var(--transition); }
-  .skill-card:hover { transform: translateY(-8px) scale(1.03); border-color: rgba(57,211,187,0.5); box-shadow: 0 12px 28px rgba(57,211,187,0.15); }
-  .skill-card i { font-size: 2.3rem; margin-bottom: 10px; display: block; }
-  .skill-card span { font-weight: 500; font-size: 0.85rem; color: var(--text-secondary); }
-
-  /* Projects */
-  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
-  .project-card { position: relative; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 20px; overflow: hidden; transition: var(--transition); }
-  .project-card:hover { transform: translateY(-8px); border-color: rgba(247,120,186,0.35); }
-  .project-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; }
-  .thumb-1 { background: linear-gradient(135deg, rgba(227,179,65,0.22), rgba(57,211,187,0.22)); }
-  .thumb-2 { background: linear-gradient(135deg, rgba(247,120,186,0.22), rgba(88,166,255,0.22)); }
-  .thumb-3 { background: linear-gradient(135deg, rgba(57,211,187,0.22), rgba(88,166,255,0.22)); }
-  .thumb-4 { background: linear-gradient(135deg, rgba(88,166,255,0.22), rgba(227,179,65,0.22)); }
-  .project-body { padding: 24px 26px; }
-  .project-path { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 8px; }
-  .project-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; margin-bottom: 10px; }
-  .project-desc { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 16px; }
-  .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .tag { padding: 4px 12px; background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); border-radius: 6px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--blue); }
-  .project-links { display: flex; gap: 18px; }
-  .project-links a { text-decoration: none; font-size: 0.88rem; font-weight: 600; color: var(--text-primary); transition: var(--transition); }
-  .project-links a:hover { color: var(--teal); }
-
-  /* Contact */
-  .contact-card { position: relative; overflow: hidden; background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 26px; padding: 64px 40px; text-align: center; transition: background-color 0.4s ease, border-color 0.4s ease; }
-  .contact-card p { color: var(--text-secondary); max-width: 460px; margin: 0 auto 30px; font-size: 1.02rem; }
-
-  /* Footer */
-  .footer { text-align: center; padding: 36px 24px; color: var(--text-secondary); font-size: 0.88rem; border-top: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 10px; }
-  .back-to-top { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
-  .back-to-top:hover { color: var(--teal); }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 900px) {
-    .about-grid { grid-template-columns: 1fr; gap: 36px; }
-    .skills-grid { grid-template-columns: repeat(3, 1fr); }
-    .projects-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 768px) {
-    .nav-links {
-      position: fixed; top: 0; right: -100%; width: 68%; height: 100vh;
-      background: var(--bg); backdrop-filter: blur(20px);
-      flex-direction: column; justify-content: center; align-items: center; gap: 30px;
-      transition: right 0.4s ease;
-    }
-    .nav-links.active { right: 0; }
-    .menu-toggle { display: flex; }
-    .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .hero-buttons { flex-direction: column; align-items: stretch; }
-    .window-body { font-size: 0.8rem; padding: 20px; }
-    .section { padding: 80px 24px; }
-    .contact-card { padding: 44px 24px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-window, .hero-tagline, .hero-buttons, .hero-socials { animation: none; opacity: 1; transform: none; }
-    .reveal { opacity: 1; transform: none; transition: none; }
-    .blob { animation: none; }
-    .cursor { animation: none; }
-    .scroll-indicator { animation: none; }
-    .sparkle { display: none; }
-    html { scroll-behavior: auto; }
-  }
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.15.1/devicon.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Liquid Glass Ambient Background Layers -->
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <canvas id="liquidCanvas" aria-hidden="true"></canvas>
+  <div class="glass-noise" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <div class="bg-blobs">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
-  </div>
+  <!-- ================= FLOATING LIQUID GLASS NAVBAR ================= -->
+  <header class="navbar-wrap">
+    <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+      <a href="#home" class="logo">
+        <span class="logo-orb">CJ</span>
+        <span>Callista<span class="gradient-text">.</span></span>
+      </a>
 
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="logo"><span class="logo-bracket">&lt;</span>Kelly<span class="logo-bracket"> /&gt;</span></a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#home" class="nav-link active" data-en="Home" data-id="Beranda">Home</a></li>
+        <li><a href="#about" class="nav-link" data-en="About" data-id="Tentang">About</a></li>
+        <li><a href="#experience" class="nav-link" data-en="Journey" data-id="Pengalaman">Journey</a></li>
+        <li><a href="#skills" class="nav-link" data-en="Skills" data-id="Keahlian">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-en="Projects" data-id="Proyek">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-en="Contact" data-id="Kontak">Contact</a></li>
       </ul>
+
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
-          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <button type="button" class="glass-pill-btn" id="cmdOpenBtn" aria-label="Open Command Palette">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="cmd-trigger-label" data-en="Quick Jump" data-id="Cari">Quick Jump</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button type="button" class="glass-pill-btn" id="langToggle" aria-label="Switch language">ID</button>
+        <button type="button" class="glass-pill-btn icon-btn" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         </button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-
-      <div class="code-window hero-window">
-        <div class="window-bar">
-          <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-          <span class="window-title">~/portfolio — zsh</span>
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="status-pill liquid-glass">
+          <span class="status-dot"></span>
+          <span data-en="Available for collaborations &amp; opportunities" data-id="Terbuka untuk kolaborasi &amp; peluang baru">Available for collaborations &amp; opportunities</span>
         </div>
-        <div class="window-body">
-          <div class="code-line"><span class="prompt">$</span> whoami</div>
-          <div class="code-line">&nbsp;</div>
-          <div class="code-line"><span class="kw">const</span> <span class="var">developer</span> = {</div>
-          <div class="code-line indent"><span class="key">name</span>: <h1 class="str inline-h1">'Callista Jasmine Bandono'</h1>,</div>
-          <div class="code-line indent"><span class="key">role</span>: <span class="str">'Full-Stack Developer'</span>,</div>
-          <div class="code-line indent"><span class="key">location</span>: <span class="str">'Tangerang, Indonesia'</span>,</div>
-          <div class="code-line indent"><span class="key">stack</span>: [<span class="str">'JavaScript'</span>, <span class="str">'React'</span>, <span class="str">'Node.js'</span>, <span class="str">'...'</span>],</div>
-          <div class="code-line indent"><span class="key">status</span>: <span class="str">'Open to new opportunities ✓'</span></div>
-          <div class="code-line">};</div>
-          <div class="code-line comment">// thanks for stopping by 👋</div>
-          <div class="code-line">&nbsp;</div>
-          <div class="code-line"><span class="prompt">$</span> <span class="cursor"></span></div>
+
+        <h1 class="hero-title">
+          <span data-en="Hi, I'm" data-id="Halo, saya">Hi, I'm</span><br>
+          <span class="gradient-text">Callista Jasmine</span><br>
+          <span>Bandono</span>
+        </h1>
+
+        <p class="hero-role">
+          <span>Application Developer</span>
+          <span>·</span>
+          <span>Full-Stack &amp; Mobile Engineer</span>
+        </p>
+
+        <p class="hero-desc" data-en="Informatics student at Universitas Multimedia Nusantara & Application Developer crafting fast, reliable digital products — from cross-platform mobile apps and AI pipelines to full-stack web and enterprise systems." data-id="Mahasiswi Informatika di Universitas Multimedia Nusantara & Application Developer yang membangun produk digital cepat dan andal — mulai dari aplikasi mobile cross-platform dan AI pipeline hingga web full-stack dan sistem enterprise.">
+          Informatics student at Universitas Multimedia Nusantara &amp; Application Developer crafting fast, reliable digital products — from cross-platform mobile apps and AI pipelines to full-stack web and enterprise systems.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#projects" class="btn btn-liquid-primary" data-en="Explore Projects →" data-id="Lihat Proyek →">Explore Projects →</a>
+          <button type="button" class="btn btn-liquid-glass" data-open-resume data-en="Quick Profile / CV" data-id="Ringkasan CV">Quick Profile / CV</button>
+          <a href="#contact" class="btn btn-liquid-glass" data-en="Get in Touch" data-id="Hubungi Saya">Get in Touch</a>
         </div>
-      </div>
 
-      <p class="hero-tagline">I turn ideas into fast, accessible, and delightful web experiences — from backend logic to pixel-perfect interfaces.</p>
-
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View Projects →</a>
-        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-      </div>
-
-      <div class="hero-socials">
-        <a href="https://github.com/callistajb" class="social-icon" aria-label="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
-        <a href="https://www.linkedin.com/in/callista-jasmine-bandono/" class="social-icon" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://www.instagram.com/callistajb/" class="social-icon" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
-        <a href="mailto:callistabandono@gmail.com" class="social-icon" aria-label="Email"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-      </div>
-    </div>
-
-    <div class="scroll-indicator">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section class="section" id="about">
-    <div class="section-header">
-      <p class="eyebrow reveal"><span class="prompt">$</span> cat about.md <span class="cursor"></span></p>
-      <h2 class="section-title reveal">About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>I'm a developer who enjoys the entire journey from a blank file to a working product — planning the architecture, writing the logic, and polishing the details users actually notice.</p>
-        <p>Outside of client work, I'm usually deep in a side project, reading through someone else's open-source code, or trying to make my terminal setup 5% more efficient than it needs to be.</p>
-      </div>
-      <div class="code-window reveal">
-        <div class="window-bar">
-          <div class="window-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-          <span class="window-title">stats.json</span>
-        </div>
-        <div class="window-body">
-          <div class="code-line">{</div>
-          <div class="code-line indent"><span class="key">"experience"</span>: <span class="str">"3+ years"</span>,</div>
-          <div class="code-line indent"><span class="key">"projects_shipped"</span>: <span class="str">"20+"</span>,</div>
-          <div class="code-line indent"><span class="key">"happy_clients"</span>: <span class="str">"15+"</span></div>
-          <div class="code-line">}</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section class="section" id="skills">
-    <div class="section-header">
-      <p class="eyebrow reveal"><span class="prompt">$</span> ls ./skills <span class="cursor"></span></p>
-      <h2 class="section-title reveal">Tech Stack</h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card reveal"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
-      <div class="skill-card reveal"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
-      <div class="skill-card reveal"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
-      <div class="skill-card reveal"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
-      <div class="skill-card reveal"><i class="devicon-react-original colored"></i><span>React</span></div>
-      <div class="skill-card reveal"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
-      <div class="skill-card reveal"><i class="devicon-python-plain colored"></i><span>Python</span></div>
-      <div class="skill-card reveal"><i class="devicon-git-plain colored"></i><span>Git</span></div>
-      <div class="skill-card reveal"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div>
-      <div class="skill-card reveal"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div>
-      <div class="skill-card reveal"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
-      <div class="skill-card reveal"><i class="devicon-figma-plain colored"></i><span>Figma</span></div>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section class="section" id="projects">
-    <div class="section-header">
-      <p class="eyebrow reveal"><span class="prompt">$</span> ls ./projects --sort=recent <span class="cursor"></span></p>
-      <h2 class="section-title reveal">Selected Work</h2>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card reveal">
-        <div class="project-thumb thumb-1">🛒</div>
-        <div class="project-body">
-          <p class="project-path">~/projects/ecommerce-platform</p>
-          <h3 class="project-title">E-Commerce Platform</h3>
-          <p class="project-desc">A full-featured online store with product management, cart, and secure checkout.</p>
-          <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
-          <div class="project-links"><a href="https://github.com/callistajb/C_OtoMatch">Live Demo ↗</a><a href="https://github.com/callistajb/C_OtoMatch">GitHub</a></div>
+        <div class="hero-meta-row">
+          <div class="social-dock liquid-glass">
+            <a href="https://github.com/callistajb" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/callista-jasmine-bandono/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/callistajb/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="mailto:callistabandono@gmail.com" class="social-btn" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+          <div class="live-clock-pill liquid-glass">
+            <span id="liveClock">Tangerang, ID · WIB</span>
+          </div>
         </div>
       </div>
 
-      <div class="project-card reveal">
-        <div class="project-thumb thumb-2">📋</div>
-        <div class="project-body">
-          <p class="project-path">~/projects/task-manager</p>
-          <h3 class="project-title">Task Management App</h3>
-          <p class="project-desc">A collaborative task manager with real-time updates, drag-and-drop boards, and team workspaces.</p>
-          <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Firebase</span></div>
-          <div class="project-links"><a href="https://github.com/callistajb/PT-Dua-Naga-Perkasa">Live Demo ↗</a><a href="https://github.com/callistajb/PT-Dua-Naga-Perkasa">GitHub</a></div>
+      <!-- Interactive Liquid Terminal -->
+      <div class="terminal-card liquid-glass" data-tilt>
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+          </div>
+          <span class="terminal-title">~/callista-portfolio — zsh</span>
+          <span class="terminal-badge">Interactive</span>
+        </div>
+
+        <div class="terminal-body" id="terminalOutput" aria-live="polite">
+          <div class="term-line"><span class="term-prompt">➜</span> <span class="term-cmd">whoami</span></div>
+          <div class="term-line"><span class="term-kw">const</span> <span class="term-accent">callista</span> = {</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">name</span>: <span class="term-str">'Callista Jasmine Bandono'</span>,</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">aka</span>: <span class="term-str">'Kelly'</span>,</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">role</span>: <span class="term-str">'Application &amp; Full-Stack Developer'</span>,</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">campus</span>: <span class="term-str">'Universitas Multimedia Nusantara'</span>,</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">location</span>: <span class="term-str">'Tangerang, Indonesia'</span>,</div>
+          <div class="term-line">&nbsp;&nbsp;<span class="term-key">focus</span>: [<span class="term-str">'Web'</span>, <span class="term-str">'Mobile'</span>, <span class="term-str">'AI'</span>, <span class="term-str">'Enterprise'</span>]</div>
+          <div class="term-line">};</div>
+          <div class="term-line"><span class="term-muted">// Click any chip below or type a command (try 'help')</span></div>
+        </div>
+
+        <div class="terminal-input-row">
+          <span class="term-prompt">➜</span>
+          <input type="text" id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false"
+            aria-label="Interactive portfolio terminal command input"
+            placeholder="Type 'skills', 'projects', 'neofetch'..."
+            data-placeholder-en="Type 'skills', 'projects', 'neofetch'..."
+            data-placeholder-id="Ketik 'skills', 'projects', 'neofetch'...">
+        </div>
+
+        <div class="terminal-chips">
+          <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="term-chip" data-cmd="skills">skills</button>
+          <button type="button" class="term-chip" data-cmd="projects">projects</button>
+          <button type="button" class="term-chip" data-cmd="experience">experience</button>
+          <button type="button" class="term-chip" data-cmd="contact">contact</button>
+          <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+          <button type="button" class="term-chip" data-cmd="clear">clear</button>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <div class="project-thumb thumb-3">⛅</div>
-        <div class="project-body">
-          <p class="project-path">~/projects/weather-dashboard</p>
-          <h3 class="project-title">Weather Dashboard</h3>
-          <p class="project-desc">A sleek weather app with real-time forecasts, interactive maps, and location-based alerts.</p>
-          <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">Chart.js</span></div>
-          <div class="project-links"><a href="#">Live Demo ↗</a><a href="#">GitHub</a></div>
+    <!-- ================= ABOUT BENTO ================= -->
+    <section class="section" id="about">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="dot-live"></span> 01 · ABOUT ME</span>
+        <h2 class="section-title" data-en="Engineering with clarity, craft &amp; real-world impact." data-id="Membangun sistem dengan presisi, estetika &amp; dampak nyata.">Engineering with clarity, craft &amp; real-world impact.</h2>
+        <p class="section-subtitle" data-en="A quick professional snapshot so anyone visiting my portfolio can immediately understand who I am and what I build." data-id="Gambaran profesional singkat agar siapa pun yang mengunjungi portofolio ini bisa langsung mengenal latar belakang dan karya saya.">
+          A quick professional snapshot so anyone visiting my portfolio can immediately understand who I am and what I build.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card liquid-glass bento-span-7 reveal" data-tilt>
+          <div class="profile-header">
+            <div class="avatar-ring">
+              <img src="https://avatars.githubusercontent.com/u/164907931?v=4" alt="Callista Jasmine Bandono" loading="lazy">
+            </div>
+            <div>
+              <span class="bento-label">Profile</span>
+              <h3 class="bento-heading">Callista Jasmine Bandono (Kelly)</h3>
+            </div>
+          </div>
+          <p class="bento-text" data-en="I'm an Informatics student at Universitas Multimedia Nusantara (UMN) and an Application Developer who enjoys owning the full product lifecycle — from architecture and database design to AI integration and polished user interfaces." data-id="Saya mahasiswi Informatika di Universitas Multimedia Nusantara (UMN) sekaligus Application Developer yang menikmati seluruh siklus pengembangan produk — mulai dari arsitektur dan basis data hingga integrasi AI dan antarmuka yang rapi.">
+            I'm an Informatics student at Universitas Multimedia Nusantara (UMN) and an Application Developer who enjoys owning the full product lifecycle — from architecture and database design to AI integration and polished user interfaces.
+          </p>
+          <p class="bento-text" data-en="Whether building an enterprise Warehouse Management System to streamline real company operations or shipping a cross-platform AI mobile app, I focus on pragmatic engineering, clean architecture, and memorable user experiences." data-id="Baik saat membangun Warehouse Management System untuk operasional perusahaan maupun aplikasi mobile AI cross-platform, saya berfokus pada rekayasa yang pragmatis, arsitektur bersih, dan pengalaman pengguna yang berkesan.">
+            Whether building an enterprise Warehouse Management System to streamline real company operations or shipping a cross-platform AI mobile app, I focus on pragmatic engineering, clean architecture, and memorable user experiences.
+          </p>
+        </article>
+
+        <article class="bento-card liquid-glass bento-span-5 reveal" data-tilt>
+          <span class="bento-label" data-en="Snapshot" data-id="Ringkasan">Snapshot</span>
+          <div class="quick-facts">
+            <div class="fact-box">
+              <div class="fact-value">UMN</div>
+              <div class="fact-label" data-en="B.Sc. Informatics" data-id="S1 Informatika">B.Sc. Informatics</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value">App Dev</div>
+              <div class="fact-label" data-en="Professional Role" data-id="Peran Profesional">Professional Role</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value">23+ Repos</div>
+              <div class="fact-label" data-en="Public GitHub Work" data-id="Repositori GitHub">Public GitHub Work</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value">ID / EN</div>
+              <div class="fact-label" data-en="Bilingual Ready" data-id="Bilingual">Bilingual Ready</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-liquid-glass btn-sm" data-copy-email data-en="Copy Email" data-id="Salin Email">Copy Email</button>
+            <button type="button" class="btn btn-liquid-glass btn-sm" data-open-resume data-en="Open Full CV View" data-id="Buka Ringkasan CV">Open Full CV View</button>
+          </div>
+        </article>
+
+        <article class="bento-card liquid-glass bento-span-12 reveal">
+          <span class="bento-label" data-en="Core Pillars" data-id="Fokus Utama">Core Pillars</span>
+          <div class="pillars-list">
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <h4 data-en="Full-Stack Web Engineering" data-id="Pengembangan Web Full-Stack">Full-Stack Web Engineering</h4>
+              <p data-en="Designing responsive web apps, RESTful backends, and relational databases with TypeScript, React, Node.js, PHP/Laravel, and SQL." data-id="Merancang aplikasi web responsif, backend RESTful, dan basis data relasional dengan TypeScript, React, Node.js, PHP/Laravel, dan SQL.">Designing responsive web apps, RESTful backends, and relational databases with TypeScript, React, Node.js, PHP/Laravel, and SQL.</p>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+              </div>
+              <h4 data-en="Mobile &amp; AI Pipelines" data-id="Aplikasi Mobile &amp; AI Pipeline">Mobile &amp; AI Pipelines</h4>
+              <p data-en="Building native Kotlin Android apps and cross-platform React Native experiences backed by Python AI/ML inference services." data-id="Membangun aplikasi Android native (Kotlin) dan cross-platform (React Native) yang terintegrasi dengan layanan AI/ML berbasis Python.">Building native Kotlin Android apps and cross-platform React Native experiences backed by Python AI/ML inference services.</p>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <h4 data-en="Enterprise &amp; Operations" data-id="Sistem Enterprise &amp; Operasional">Enterprise &amp; Operations</h4>
+              <p data-en="Translating real business workflows into structured digital systems such as Warehouse Management Systems (WMS) using Google AppSheet." data-id="Menerjemahkan alur kerja bisnis nyata menjadi sistem digital terstruktur seperti Warehouse Management System (WMS) dengan Google AppSheet.">Translating real business workflows into structured digital systems such as Warehouse Management Systems (WMS) using Google AppSheet.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE & EDUCATION ================= -->
+    <section class="section" id="experience">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="dot-live"></span> 02 · JOURNEY</span>
+        <h2 class="section-title" data-en="Experience &amp; Education" data-id="Pengalaman &amp; Pendidikan">Experience &amp; Education</h2>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="timeline-card liquid-glass reveal" data-tilt>
+          <div class="timeline-top">
+            <span class="timeline-type" data-en="Professional Experience" data-id="Pengalaman Profesional">Professional Experience</span>
+            <span class="timeline-period">Present</span>
+          </div>
+          <div>
+            <h3 class="timeline-title">Application Developer</h3>
+            <p class="timeline-org">PT Lampbond Indonesia · Internship → Application Developer</p>
+          </div>
+          <ul class="timeline-points">
+            <li data-en="Transitioned from internship to Application Developer by delivering reliable operational software." data-id="Berkembang dari peran magang menjadi Application Developer melalui pengiriman sistem operasional yang andal.">Transitioned from internship to Application Developer by delivering reliable operational software.</li>
+            <li data-en="Architected and built a Warehouse Management System (WMS) based on Google AppSheet to digitize stock control and warehouse workflows." data-id="Merancang dan membangun Warehouse Management System (WMS) berbasis Google AppSheet untuk mendigitalisasi kontrol stok dan alur kerja gudang.">Architected and built a Warehouse Management System (WMS) based on Google AppSheet to digitize stock control and warehouse workflows.</li>
+            <li data-en="Collaborated directly with operational stakeholders to gather requirements, iterate quickly, and document technical architecture." data-id="Berkolaborasi langsung dengan tim operasional untuk menggali kebutuhan, melakukan iterasi cepat, dan menyusun dokumentasi arsitektur teknis.">Collaborated directly with operational stakeholders to gather requirements, iterate quickly, and document technical architecture.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-card liquid-glass reveal" data-tilt>
+          <div class="timeline-top">
+            <span class="timeline-type edu" data-en="Education" data-id="Pendidikan">Education</span>
+            <span class="timeline-period">Informatics</span>
+          </div>
+          <div>
+            <h3 class="timeline-title" data-en="Bachelor of Informatics (Informatika)" data-id="Sarjana Informatika">Bachelor of Informatics (Informatika)</h3>
+            <p class="timeline-org">Universitas Multimedia Nusantara (UMN) · Tangerang, Indonesia</p>
+          </div>
+          <ul class="timeline-points">
+            <li data-en="Focused on Full-Stack Web Engineering, Native Android (Kotlin), Cross-Platform Mobile Development, and Applied AI." data-id="Berfokus pada Rekayasa Web Full-Stack, Android Native (Kotlin), Pengembangan Mobile Cross-Platform, dan AI Terapan.">Focused on Full-Stack Web Engineering, Native Android (Kotlin), Cross-Platform Mobile Development, and Applied AI.</li>
+            <li data-en="Led Full-Stack Architecture, AI Pipeline, Backend Proxy & Deployment for FRESHIA (Cross Mobile Platform capstone)." data-id="Memimpin arsitektur Full-Stack, AI Pipeline, Backend Proxy & Deployment untuk proyek FRESHIA (Cross Mobile Platform).">Led Full-Stack Architecture, AI Pipeline, Backend Proxy &amp; Deployment for FRESHIA (Cross Mobile Platform capstone).</li>
+            <li data-en="Authored technical report on Google AppSheet-based Warehouse Management System implementation." data-id="Menyusun laporan teknis implementasi Warehouse Management System berbasis Google AppSheet.">Authored technical report on Google AppSheet-based Warehouse Management System implementation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="dot-live"></span> 03 · TECH STACK</span>
+        <h2 class="section-title" data-en="Tools &amp; Technologies" data-id="Teknologi &amp; Keahlian">Tools &amp; Technologies</h2>
+        <p class="section-subtitle" data-en="Filter by domain to explore the stack behind my web, mobile, AI, and enterprise projects." data-id="Filter berdasarkan kategori untuk melihat teknologi di balik proyek web, mobile, AI, dan enterprise saya.">
+          Filter by domain to explore the stack behind my web, mobile, AI, and enterprise projects.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" id="skillFilters">
+        <button type="button" class="filter-btn active" data-filter="all" data-en="All Stack" data-id="Semua">All Stack</button>
+        <button type="button" class="filter-btn" data-filter="frontend" data-en="Frontend &amp; Mobile" data-id="Frontend &amp; Mobile">Frontend &amp; Mobile</button>
+        <button type="button" class="filter-btn" data-filter="backend" data-en="Backend &amp; AI" data-id="Backend &amp; AI">Backend &amp; AI</button>
+        <button type="button" class="filter-btn" data-filter="tools" data-en="Database &amp; Tools" data-id="Database &amp; Tools">Database &amp; Tools</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card liquid-glass reveal" data-category="frontend backend"><i class="devicon-typescript-plain colored"></i><span class="skill-name">TypeScript</span><span class="skill-tag">Web · Mobile</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="frontend backend"><i class="devicon-javascript-plain colored"></i><span class="skill-name">JavaScript</span><span class="skill-tag">ESNext</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="frontend"><i class="devicon-react-original colored"></i><span class="skill-name">React / Native</span><span class="skill-tag">Cross-Platform</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="frontend"><i class="devicon-kotlin-plain colored"></i><span class="skill-name">Kotlin</span><span class="skill-tag">Android</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="backend"><i class="devicon-python-plain colored"></i><span class="skill-name">Python</span><span class="skill-tag">AI / ML</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="backend"><i class="devicon-nodejs-plain colored"></i><span class="skill-name">Node.js</span><span class="skill-tag">Backend</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="backend"><i class="devicon-php-plain colored"></i><span class="skill-name">PHP</span><span class="skill-tag">Server</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="backend"><i class="devicon-laravel-plain colored"></i><span class="skill-name">Laravel</span><span class="skill-tag">Full-Stack</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="frontend"><i class="devicon-html5-plain colored"></i><span class="skill-name">HTML5</span><span class="skill-tag">Semantic</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="frontend"><i class="devicon-css3-plain colored"></i><span class="skill-name">CSS3</span><span class="skill-tag">Glass UI</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="tools"><i class="devicon-firebase-plain colored"></i><span class="skill-name">Firebase</span><span class="skill-tag">Firestore</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="tools"><i class="devicon-mysql-plain colored"></i><span class="skill-name">MySQL</span><span class="skill-tag">Relational</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="tools"><i class="devicon-postgresql-plain colored"></i><span class="skill-name">PostgreSQL</span><span class="skill-tag">SQL</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="tools"><i class="devicon-git-plain colored"></i><span class="skill-name">Git &amp; GitHub</span><span class="skill-tag">CI / VCS</span></div>
+        <div class="skill-card liquid-glass reveal" data-category="tools">
+          <div class="skill-svg-icon" style="color:var(--cyan);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/></svg>
+          </div>
+          <span class="skill-name">AppSheet</span>
+          <span class="skill-tag">Enterprise WMS</span>
         </div>
       </div>
+    </section>
 
-      <div class="project-card reveal">
-        <div class="project-thumb thumb-4">💬</div>
-        <div class="project-body">
-          <p class="project-path">~/projects/realtime-chat</p>
-          <h3 class="project-title">Real-Time Chat App</h3>
-          <p class="project-desc">A modern messaging app with real-time chat, file sharing, and end-to-end encryption.</p>
-          <div class="project-tags"><span class="tag">Node.js</span><span class="tag">Socket.io</span><span class="tag">PostgreSQL</span></div>
-          <div class="project-links"><a href="#">Live Demo ↗</a><a href="#">GitHub</a></div>
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="dot-live"></span> 04 · SELECTED WORK</span>
+        <h2 class="section-title" data-en="Featured Projects" data-id="Proyek Unggulan">Featured Projects</h2>
+        <p class="section-subtitle" data-en="Real projects across mobile AI, full-stack web, and enterprise operations. Click 'Case Study' on any card for architecture details." data-id="Proyek nyata di bidang mobile AI, web full-stack, dan sistem operasional enterprise. Klik 'Detail' pada kartu mana pun untuk melihat arsitekturnya.">
+          Real projects across mobile AI, full-stack web, and enterprise operations. Click 'Case Study' on any card for architecture details.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" id="projectFilters">
+        <button type="button" class="filter-btn active" data-filter="all" data-en="All Projects" data-id="Semua Proyek">All Projects</button>
+        <button type="button" class="filter-btn" data-filter="mobile" data-en="Mobile &amp; AI" data-id="Mobile &amp; AI">Mobile &amp; AI</button>
+        <button type="button" class="filter-btn" data-filter="web" data-en="Full-Stack Web" data-id="Web Full-Stack">Full-Stack Web</button>
+        <button type="button" class="filter-btn" data-filter="enterprise" data-en="Enterprise" data-id="Enterprise">Enterprise</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: FRESHIA -->
+        <article class="project-card liquid-glass reveal" data-category="mobile" data-tilt>
+          <div class="project-visual visual-freshia">
+            <div class="project-visual-orb"></div>
+            <div class="project-top-row">
+              <span class="project-category">Mobile · AI Pipeline</span>
+              <span class="project-category">2026</span>
+            </div>
+            <div class="project-icon-bubble" aria-hidden="true">🌿</div>
+          </div>
+          <div class="project-body">
+            <p class="project-path">github.com/callistajb/freshia</p>
+            <h3 class="project-title">FRESHIA — Fruit Freshness &amp; Recipe AI</h3>
+            <p class="project-desc" data-en="Cross-platform mobile app that evaluates fruit freshness via AI, monitors remaining shelf-life, and recommends recipes to reduce food waste. Led Full-Stack Architecture, AI Pipeline & Backend Proxy." data-id="Aplikasi mobile cross-platform untuk mengecek kesegaran buah dengan AI, memantau sisa masa layak makan, dan memberi rekomendasi resep guna mengurangi food waste. Memimpin Arsitektur Full-Stack, AI Pipeline & Backend Proxy.">
+              Cross-platform mobile app that evaluates fruit freshness via AI, monitors remaining shelf-life, and recommends recipes to reduce food waste. Led Full-Stack Architecture, AI Pipeline &amp; Backend Proxy.
+            </p>
+            <div class="project-tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Python AI</span>
+              <span class="tag">Firestore</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-liquid-glass btn-sm" data-project-open="freshia" data-en="Case Study" data-id="Detail Proyek">Case Study</button>
+              <a href="https://github.com/callistajb/freshia" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: OtoMatch -->
+        <article class="project-card liquid-glass reveal" data-category="mobile" data-tilt>
+          <div class="project-visual visual-otomatch">
+            <div class="project-visual-orb"></div>
+            <div class="project-top-row">
+              <span class="project-category">Android · ML</span>
+              <span class="project-category">Kotlin</span>
+            </div>
+            <div class="project-icon-bubble" aria-hidden="true">🚘</div>
+          </div>
+          <div class="project-body">
+            <p class="project-path">github.com/callistajb/C_OtoMatch</p>
+            <h3 class="project-title">OtoMatch — Automotive ML App</h3>
+            <p class="project-desc" data-en="Native Android application built in Kotlin integrated with a Python Machine Learning backend (OtoMatch_ML) to match users with ideal vehicles based on their criteria." data-id="Aplikasi Android native berbasis Kotlin yang terintegrasi dengan backend Machine Learning Python (OtoMatch_ML) untuk membantu pengguna menemukan kendaraan sesuai preferensi.">
+              Native Android application built in Kotlin integrated with a Python Machine Learning backend (OtoMatch_ML) to match users with ideal vehicles based on their criteria.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Android</span>
+              <span class="tag">Python ML</span>
+              <span class="tag">Gradle KTS</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-liquid-glass btn-sm" data-project-open="otomatch" data-en="Case Study" data-id="Detail Proyek">Case Study</button>
+              <a href="https://github.com/callistajb/C_OtoMatch" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: PT Dua Naga Perkasa -->
+        <article class="project-card liquid-glass reveal" data-category="web" data-tilt>
+          <div class="project-visual visual-dnp">
+            <div class="project-visual-orb"></div>
+            <div class="project-top-row">
+              <span class="project-category">Full-Stack Web</span>
+              <span class="project-category">E-Commerce</span>
+            </div>
+            <div class="project-icon-bubble" aria-hidden="true">🛍️</div>
+          </div>
+          <div class="project-body">
+            <p class="project-path">github.com/callistajb/PT-Dua-Naga-Perkasa</p>
+            <h3 class="project-title">PT Dua Naga Perkasa — Online Store</h3>
+            <p class="project-desc" data-en="Full-stack e-commerce web application built for PT Dua Naga Perkasa featuring product catalog management, shopping workflows, and MySQL relational database integration." data-id="Aplikasi web e-commerce full-stack untuk PT Dua Naga Perkasa yang dilengkapi manajemen katalog produk, alur belanja, serta integrasi basis data relasional MySQL.">
+              Full-stack e-commerce web application built for PT Dua Naga Perkasa featuring product catalog management, shopping workflows, and MySQL relational database integration.
+            </p>
+            <div class="project-tags">
+              <span class="tag">PHP</span>
+              <span class="tag">Laravel Blade</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-liquid-glass btn-sm" data-project-open="dnp" data-en="Case Study" data-id="Detail Proyek">Case Study</button>
+              <a href="https://github.com/callistajb/PT-Dua-Naga-Perkasa" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Enterprise WMS -->
+        <article class="project-card liquid-glass reveal" data-category="enterprise" data-tilt>
+          <div class="project-visual visual-wms">
+            <div class="project-visual-orb"></div>
+            <div class="project-top-row">
+              <span class="project-category">Enterprise System</span>
+              <span class="project-category">Production</span>
+            </div>
+            <div class="project-icon-bubble" aria-hidden="true">📦</div>
+          </div>
+          <div class="project-body">
+            <p class="project-path">PT Lampbond Indonesia · UMN Technical Report</p>
+            <h3 class="project-title">Warehouse Management System (WMS)</h3>
+            <p class="project-desc" data-en="Designed and delivered a Google AppSheet-based Warehouse Management System for PT Lampbond Indonesia to digitize inventory tracking, inbound/outbound logging, and operational reporting." data-id="Merancang dan membangun Warehouse Management System (WMS) berbasis Google AppSheet untuk PT Lampbond Indonesia guna mendigitalisasi pelacakan stok, pencatatan keluar-masuk barang, dan pelaporan operasional.">
+              Designed and delivered a Google AppSheet-based Warehouse Management System for PT Lampbond Indonesia to digitize inventory tracking, inbound/outbound logging, and operational reporting.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Google AppSheet</span>
+              <span class="tag">Inventory Ops</span>
+              <span class="tag">Data Modeling</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-liquid-glass btn-sm" data-project-open="wms" data-en="Case Study" data-id="Detail Proyek">Case Study</button>
+              <a href="https://www.linkedin.com/in/callista-jasmine-bandono/" target="_blank" rel="noopener noreferrer" class="project-link">LinkedIn ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="section-header centered reveal">
+        <span class="section-badge"><span class="dot-live"></span> 05 · CONTACT</span>
+        <h2 class="section-title" data-en="Let's Build Something Extraordinary" data-id="Mari Bangun Sesuatu yang Luar Biasa">Let's Build Something Extraordinary</h2>
+        <p class="section-subtitle" data-en="Open to full-time roles, freelance projects, and tech collaborations. Reach out directly via email or send a quick message below." data-id="Terbuka untuk peluang kerja, proyek kolaborasi, maupun diskusi teknologi. Hubungi saya langsung melalui email atau kirim pesan cepat di bawah ini.">
+          Open to full-time roles, freelance projects, and tech collaborations. Reach out directly via email or send a quick message below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel liquid-glass reveal">
+          <span class="bento-label" data-en="Direct Channels" data-id="Kontak Langsung">Direct Channels</span>
+          <div class="contact-channels">
+            <div class="channel-row">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="channel-label">Email</div>
+                  <div class="channel-value">callistabandono@gmail.com</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-liquid-glass btn-sm" data-copy-email data-en="Copy" data-id="Salin">Copy</button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/callista-jasmine-bandono/" target="_blank" rel="noopener noreferrer" class="channel-row">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="channel-label">LinkedIn</div>
+                  <div class="channel-value">in/callista-jasmine-bandono</div>
+                </div>
+              </div>
+              <span class="project-link">↗</span>
+            </a>
+
+            <a href="https://github.com/callistajb" target="_blank" rel="noopener noreferrer" class="channel-row">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="channel-label">GitHub</div>
+                  <div class="channel-value">github.com/callistajb</div>
+                </div>
+              </div>
+              <span class="project-link">↗</span>
+            </a>
+
+            <a href="https://www.instagram.com/callistajb/" target="_blank" rel="noopener noreferrer" class="channel-row">
+              <div class="channel-info">
+                <div class="channel-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="channel-label">Instagram</div>
+                  <div class="channel-value">@callistajb</div>
+                </div>
+              </div>
+              <span class="project-link">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-panel liquid-glass reveal">
+          <span class="bento-label" data-en="Quick Message" data-id="Kirim Pesan Cepat">Quick Message</span>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="field-group">
+                <label for="senderName" data-en="Your Name" data-id="Nama Anda">Your Name</label>
+                <input type="text" id="senderName" class="glass-input" required placeholder="Alex / Recruiter" data-placeholder-en="Alex / Recruiter" data-placeholder-id="Nama Anda / Perusahaan">
+              </div>
+              <div class="field-group">
+                <label for="senderEmail" data-en="Your Email" data-id="Email Anda">Your Email</label>
+                <input type="email" id="senderEmail" class="glass-input" required placeholder="alex@company.com" data-placeholder-en="alex@company.com" data-placeholder-id="email@perusahaan.com">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="senderSubject" data-en="Subject" data-id="Subjek">Subject</label>
+              <input type="text" id="senderSubject" class="glass-input" placeholder="Collaboration / Role Inquiry" data-placeholder-en="Collaboration / Role Inquiry" data-placeholder-id="Kolaborasi / Tawaran Proyek">
+            </div>
+            <div class="field-group">
+              <label for="senderMessage" data-en="Message" data-id="Pesan">Message</label>
+              <textarea id="senderMessage" class="glass-input" required placeholder="Tell me about your project or opportunity..." data-placeholder-en="Tell me about your project or opportunity..." data-placeholder-id="Ceritakan tentang proyek atau peluang kerja sama..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-liquid-primary" data-en="Send Message →" data-id="Kirim Pesan →">Send Message →</button>
+          </form>
         </div>
       </div>
+    </section>
+  </main>
 
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section class="section" id="contact">
-    <div class="section-header">
-      <p class="eyebrow reveal"><span class="prompt">$</span> ./get-in-touch.sh <span class="cursor"></span></p>
-      <h2 class="section-title reveal">Let's Build Something Together</h2>
-    </div>
-    <div class="contact-card reveal">
-      <p>I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, my inbox is always open!</p>
-      <a href="mailto:callistabandono@gmail.com" class="btn btn-primary">Say Hello 👋</a>
-      <div class="hero-socials" style="margin-top:34px; opacity:1; animation:none;">
-        <a href="https://github.com/callistajb" class="social-icon" aria-label="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
-        <a href="https://www.linkedin.com/in/callista-jasmine-bandono/" class="social-icon" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://www.instagram.com/callistajb/" class="social-icon" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
-      </div>
-    </div>
-  </section>
-
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <p>© 2026 Callista Jasmine Bandono. All rights reserved.</p>
-    <a href="#home" class="back-to-top">Back to top ↑</a>
+    <p>© 2026 Callista Jasmine Bandono (Kelly). Crafted with Liquid Glass.</p>
+    <div style="display:flex; gap:18px; align-items:center;">
+      <button type="button" class="project-link" style="background:none;border:none;cursor:pointer;" data-open-resume data-en="Quick CV" data-id="Ringkasan CV">Quick CV</button>
+      <a href="#home" class="project-link" data-en="Back to top ↑" data-id="Kembali ke atas ↑">Back to top ↑</a>
+    </div>
   </footer>
 
-  <script>
-    // Theme toggle (light / dark) — respects system preference on load
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
+  <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="bento-label" id="pmCategory">Category</span>
+          <h3 class="bento-heading" id="pmTitle" style="margin-top:6px;">Project Title</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <p class="bento-text" id="pmSummary"></p>
+      <h4 class="modal-section-title">Role</h4>
+      <p class="bento-text" id="pmRole"></p>
+      <h4 class="modal-section-title">Key Highlights</h4>
+      <ul class="modal-list" id="pmHighlights"></ul>
+      <h4 class="modal-section-title">Tech Stack</h4>
+      <div class="project-tags" id="pmTags" style="margin-bottom:22px;"></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#" target="_blank" rel="noopener noreferrer" id="pmLink" class="btn btn-liquid-primary btn-sm">View Repository ↗</a>
+        <button type="button" class="btn btn-liquid-glass btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
 
-    function applyTheme(theme) {
-      htmlEl.setAttribute('data-theme', theme);
-      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    }
+  <!-- ================= QUICK PROFILE / CV MODAL ================= -->
+  <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="bento-label">Professional Summary</span>
+          <h3 class="bento-heading" id="resumeTitle" style="margin-top:6px;">Callista Jasmine Bandono</h3>
+          <p class="bento-text" style="font-size:0.88rem;">Application Developer · Full-Stack &amp; Mobile Engineer · Tangerang, Indonesia</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close resume modal">✕</button>
+      </div>
 
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    applyTheme(prefersLight ? 'light' : 'dark');
+      <h4 class="modal-section-title">Contact</h4>
+      <p class="bento-text" style="font-size:0.9rem;">
+        callistabandono@gmail.com · github.com/callistajb · linkedin.com/in/callista-jasmine-bandono
+      </p>
 
-    themeToggle.addEventListener('click', () => {
-      const current = htmlEl.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
+      <h4 class="modal-section-title">Experience</h4>
+      <ul class="modal-list">
+        <li><strong>Application Developer — PT Lampbond Indonesia</strong>: Built &amp; delivered a Google AppSheet-based Warehouse Management System (WMS) to digitize inventory and warehouse workflows; transitioned from Internship to Application Developer.</li>
+      </ul>
 
-    // Navbar background on scroll
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    }, { passive: true });
+      <h4 class="modal-section-title">Education</h4>
+      <ul class="modal-list">
+        <li><strong>Universitas Multimedia Nusantara (UMN)</strong> — Bachelor of Informatics (Program Studi Informatika), Tangerang.</li>
+      </ul>
 
-    // Mobile menu toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isActive = navLinks.classList.toggle('active');
-      menuToggle.classList.toggle('active', isActive);
-      menuToggle.setAttribute('aria-expanded', String(isActive));
-    });
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+      <h4 class="modal-section-title">Key Projects</h4>
+      <ul class="modal-list">
+        <li><strong>FRESHIA</strong> — Cross-platform mobile app (TypeScript, React Native, Python AI Pipeline, Firestore) for fruit freshness detection &amp; recipe recommendations.</li>
+        <li><strong>OtoMatch</strong> — Native Android (Kotlin) + Python ML vehicle recommendation app.</li>
+        <li><strong>PT Dua Naga Perkasa</strong> — Full-stack PHP/Laravel &amp; MySQL online store.</li>
+      </ul>
 
-    // Active nav link on scroll
-    const sections = document.querySelectorAll('section[id]');
-    const navLinkEls = document.querySelectorAll('.nav-link');
-    window.addEventListener('scroll', () => {
-      let current = 'home';
-      sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 200) current = section.id;
-      });
-      navLinkEls.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
-      });
-    }, { passive: true });
+      <h4 class="modal-section-title">Core Skills</h4>
+      <div class="project-tags" style="margin-bottom:22px;">
+        <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">React / Native</span>
+        <span class="tag">Kotlin</span><span class="tag">Python</span><span class="tag">PHP / Laravel</span>
+        <span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">MySQL / PostgreSQL</span>
+        <span class="tag">Google AppSheet</span><span class="tag">Git</span>
+      </div>
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-liquid-primary btn-sm" id="printResumeBtn">Print / Save PDF</button>
+        <button type="button" class="btn btn-liquid-glass btn-sm" data-copy-email>Copy Email</button>
+        <button type="button" class="btn btn-liquid-glass btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
 
-    // Ambient sparkle field
-    const sparkleColors = ['var(--gold)', 'var(--teal)', 'var(--pink)', 'var(--blue)'];
-    const bgLayer = document.querySelector('.bg-blobs');
-    for (let i = 0; i < 22; i++) {
-      const sparkle = document.createElement('div');
-      sparkle.className = 'sparkle';
-      sparkle.style.top = (Math.random() * 100).toFixed(1) + '%';
-      sparkle.style.left = (Math.random() * 100).toFixed(1) + '%';
-      sparkle.style.setProperty('--sparkle-color', sparkleColors[i % sparkleColors.length]);
-      sparkle.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
-      sparkle.style.animationDuration = (2.5 + Math.random() * 2.5).toFixed(2) + 's';
-      bgLayer.appendChild(sparkle);
-    }
+  <!-- ================= COMMAND PALETTE MODAL (Ctrl+K) ================= -->
+  <div class="modal-overlay" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-card cmd-card">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off">
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
 
-    // Advanced mouse interactivity — fine-pointer devices only, respects reduced motion
-    if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-      const cursorDot = document.createElement('div');
-      cursorDot.className = 'cursor-dot';
-      const cursorRing = document.createElement('div');
-      cursorRing.className = 'cursor-ring';
-      document.body.append(cursorDot, cursorRing);
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-      let ringX = mouseX, ringY = mouseY;
-      let blobTargetX = 0, blobTargetY = 0, blobX = 0, blobY = 0;
-
-      document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-        cursorDot.classList.add('active');
-        cursorRing.classList.add('active');
-        blobTargetX = (mouseX / window.innerWidth - 0.5) * 30;
-        blobTargetY = (mouseY / window.innerHeight - 0.5) * 30;
-      });
-
-      document.addEventListener('mouseleave', () => {
-        cursorDot.classList.remove('active');
-        cursorRing.classList.remove('active');
-      });
-
-      function tick() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-        blobX += (blobTargetX - blobX) * 0.05;
-        blobY += (blobTargetY - blobY) * 0.05;
-        bgLayer.style.transform = `translate(${blobX}px, ${blobY}px)`;
-        requestAnimationFrame(tick);
-      }
-      tick();
-
-      document.querySelectorAll('a, button, .skill-card, .project-card, .code-window, .contact-card').forEach(el => {
-        el.addEventListener('mouseenter', () => cursorRing.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => cursorRing.classList.remove('hovering'));
-      });
-
-      document.querySelectorAll('.skill-card, .project-card, .code-window, .contact-card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-        });
-      });
-
-      // Magnetic buttons — eased toward a target every frame instead of
-      // snapping straight to the raw mousemove reading, so the follow feels
-      // fluid rather than choppy.
-      const magneticState = new Map();
-      document.querySelectorAll('.btn').forEach(btn => {
-        magneticState.set(btn, { tx: 0, ty: 0, x: 0, y: 0 });
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const relX = e.clientX - rect.left - rect.width / 2;
-          const relY = e.clientY - rect.top - rect.height / 2;
-          const state = magneticState.get(btn);
-          state.tx = relX * 0.3;
-          state.ty = relY * 0.3 - 3;
-        });
-        btn.addEventListener('mouseleave', () => {
-          const state = magneticState.get(btn);
-          state.tx = 0;
-          state.ty = 0;
-        });
-      });
-      function magneticTick() {
-        magneticState.forEach((state, btn) => {
-          state.x += (state.tx - state.x) * 0.2;
-          state.y += (state.ty - state.y) * 0.2;
-          btn.style.transform = `translate(${state.x.toFixed(2)}px, ${state.y.toFixed(2)}px)`;
-        });
-        requestAnimationFrame(magneticTick);
-      }
-      magneticTick();
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
