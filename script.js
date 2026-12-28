@@ -306,15 +306,15 @@
         url2Label: 'View on GitHub →'
       },
       id: {
-        kicker: 'Mobile Cross-Platform · AI (2026)',
+        kicker: 'Cross-Platform Mobile · AI (2026)',
         title: 'FRESHIA',
-        role: 'Arsitektur Full-Stack, Integrasi AI & Deployment',
+        role: 'Full-Stack Architecture, AI Integration & Deployment',
         summary:
-          'FRESHIA berangkat dari hal sederhana yang sering kejadian: beli buah segar, terus kelupaan di kulkas sampai akhirnya terbuang. Dibuat pakai React Native dan Expo, aplikasi ini bantu cek kesegaran buah dengan AI, pantau masa simpannya meski sedang offline, plus kasih ide resep simpel.',
+          'FRESHIA berangkat dari masalah simpel yang sering kejadian: beli buah segar, terus kelupaan di kulkas sampai akhirnya kebuang. Dibuat pakai React Native dan Expo, app ini bantu cek kesegaran buah lewat AI, pantau sisa masa simpannya secara offline-first, plus kasih rekomendasi resep simpel.',
         points: [
-          'Menghubungkan fitur scan AI vision secara aman lewat rute API server.',
-          'Bikin pencatatan stok buah yang tetap bisa dibuka meski tanpa internet pakai AsyncStorage dan Firebase.',
-          'Deploy aplikasinya supaya bisa langsung dicoba di Expo.'
+          'Connect fitur scan AI vision secara aman lewat server API routes.',
+          'Bikin tracking stok buah offline-first pakai AsyncStorage dan Firebase.',
+          'Deploy aplikasinya ke Expo supaya bisa langsung dicoba.'
         ],
         urlLabel: 'Coba Aplikasinya →',
         url2Label: 'Lihat di GitHub →'
@@ -348,11 +348,11 @@
         title: 'OtoMatch',
         role: 'UI/UX Designer & Android Developer',
         summary:
-          'Konsep aplikasi marketplace mobil supaya membandingkan spesifikasi kendaraan terasa lebih simpel dan nggak bikin pusing — mulai dari desain prototipe Figma sampai jadi aplikasi Android native pakai Kotlin dan rekomendasi Python.',
+          'Konsep car marketplace app supaya bandingin spesifikasi mobil jadi lebih simpel dan nggak bikin pusing — mulai dari high-fidelity prototype di Figma sampai aku bangun jadi aplikasi Android native pakai Kotlin dan rekomendasi Python.',
         points: [
-          'Merancang prototipe Figma dengan navigasi yang bersih dan perbandingan mobil yang enak dilihat.',
-          'Mengembangkan aplikasi Android native menggunakan Kotlin di Android Studio.',
-          'Menghubungkan aplikasi ke layanan Python ML untuk rekomendasi mobil yang pas dengan kebutuhan pengguna.'
+          'Design high-fidelity prototype di Figma dengan navigasi yang clean dan perbandingan mobil yang jelas.',
+          'Bangun aplikasi Android native pakai Kotlin di Android Studio.',
+          'Connect aplikasinya ke Python ML service untuk rekomendasi mobil yang pas sama kebutuhan user.'
         ],
         urlLabel: 'Lihat di GitHub →'
       },
@@ -379,15 +379,15 @@
         urlLabel: 'View on GitHub →'
       },
       id: {
-        kicker: 'Web Full-Stack · Proyek Kampus (2024 – 2025)',
+        kicker: 'Full-Stack Web · Project Kuliah (2024 – 2025)',
         title: 'PT Dua Naga Perkasa',
         role: 'Project Leader & Full-Stack Developer',
         summary:
-          'Di proyek kampus ini saya memimpin tim beranggotakan 7 orang untuk merancang dan bikin website toko online, supaya pelanggan lebih gampang cari produk di katalog dan langsung pesan.',
+          'Di project kuliah ini aku jadi project leader untuk tim 7 orang — mulai dari design sampai bikin website online store, supaya customer lebih gampang cari produk di katalog dan langsung order.',
         points: [
-          'Merancang alur UI/UX dan tampilan halaman responsif di Figma.',
-          'Mengembangkan katalog produk dan fitur pemesanan pakai Laravel, PHP, MySQL, serta integrasi WhatsApp.',
-          'Mengatur pembagian kerja tim dari awal desain sampai website-nya siap dipakai.'
+          'Design alur UI/UX dan halaman responsifnya di Figma.',
+          'Bikin katalog produk dan fitur order pakai Laravel, PHP, MySQL, plus integrasi WhatsApp.',
+          'Handle koordinasi tim dari awal design sampai website-nya siap dipakai.'
         ],
         urlLabel: 'Lihat di GitHub →'
       },
@@ -409,15 +409,15 @@
         urlLabel: 'Visit GitHub →'
       },
       id: {
-        kicker: 'Virtual Reality · 3D Interaktif (2026)',
+        kicker: 'Virtual Reality · 3D Interactive (2026)',
         title: 'Beach Quest VR',
         role: 'VR Developer',
         summary:
-          'Game VR 3D bertema bersih-bersih pantai yang dibuat pakai Unity (C#), tujuannya mengajak pemain peduli lingkungan lewat interaksi tangan yang terasa natural.',
+          'Interactive 3D VR game bertema bersih-bersih pantai yang dibuat pakai Unity (C#), tujuannya ngajak pemain lebih peduli lingkungan lewat interaksi tangan yang terasa natural.',
         points: [
-          'Bikin mekanik mengambil dan memilah sampah di VR pakai Unity XR Interaction Toolkit & XR Hands.',
-          'Menyiapkan build game supaya bisa dijalankan di Windows PC maupun headset Meta Quest VR.',
-          'Merancang tampilan menu dan petunjuk di dalam VR supaya tetap nyaman di mata.'
+          'Bikin mekanik ambil dan pilah sampah di VR pakai Unity XR Interaction Toolkit & XR Hands.',
+          'Siapin build game supaya bisa jalan di Windows PC maupun headset Meta Quest VR.',
+          'Design spatial UI dan petunjuk di dalam VR supaya tetap nyaman dilihat.'
         ],
         urlLabel: 'Lihat GitHub →'
       },
