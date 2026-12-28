@@ -224,20 +224,13 @@
       <div class="work-grid">
         <!-- 1. FRESHIA -->
         <article class="work-card glass-surface reveal" data-category="mobile" data-story="freshia">
-          <div class="work-cover cover-freshia">
-            <div class="cover-lens"></div>
-            <div class="cover-mockup mock-phone" aria-hidden="true">
-              <div class="mock-notch"></div>
-              <div class="mock-pill"></div>
-              <div class="mock-card-sm"></div>
-              <div class="mock-line"></div>
-              <div class="mock-line short"></div>
-            </div>
+          <div class="work-cover has-photo">
+            <img src="assets/projects/freshia-cover.jpg" alt="FRESHIA AI Fruit Freshness App live preview" class="cover-photo" loading="lazy">
+            <div class="cover-scrim" aria-hidden="true"></div>
             <div class="cover-meta">
               <span class="cover-pill">Mobile &amp; AI</span>
-              <span>2026</span>
+              <span class="cover-year">2026</span>
             </div>
-            <div class="cover-monogram">Freshia</div>
           </div>
           <div class="work-body">
             <h3 class="work-title">FRESHIA — Fruit Freshness App</h3>
@@ -262,19 +255,13 @@
 
         <!-- 2. OtoMatch -->
         <article class="work-card glass-surface reveal" data-category="mobile" data-story="otomatch">
-          <div class="work-cover cover-otomatch">
-            <div class="cover-lens"></div>
-            <div class="cover-mockup mock-phone" aria-hidden="true">
-              <div class="mock-notch"></div>
-              <div class="mock-card-sm tall"></div>
-              <div class="mock-row"><span></span><span></span></div>
-              <div class="mock-line short"></div>
-            </div>
+          <div class="work-cover has-photo">
+            <img src="assets/projects/otomatch-cover.jpg" alt="OtoMatch Android Car Marketplace UI preview" class="cover-photo" loading="lazy">
+            <div class="cover-scrim" aria-hidden="true"></div>
             <div class="cover-meta">
               <span class="cover-pill">UI/UX &amp; Android</span>
-              <span>2025</span>
+              <span class="cover-year">2025</span>
             </div>
-            <div class="cover-monogram">OtoMatch</div>
           </div>
           <div class="work-body">
             <h3 class="work-title">OtoMatch — Car Marketplace App</h3>
@@ -329,17 +316,13 @@
 
         <!-- 4. Beach Quest VR -->
         <article class="work-card glass-surface reveal" data-category="vr" data-story="beachquest">
-          <div class="work-cover cover-beach">
-            <div class="cover-lens"></div>
-            <div class="cover-mockup mock-vr" aria-hidden="true">
-              <div class="mock-vr-ring"></div>
-              <div class="mock-vr-ring inner"></div>
-            </div>
+          <div class="work-cover has-photo">
+            <img src="assets/projects/beachquest-cover.jpg" alt="Beach Quest VR Conservation Game preview" class="cover-photo" loading="lazy">
+            <div class="cover-scrim" aria-hidden="true"></div>
             <div class="cover-meta">
               <span class="cover-pill">Virtual Reality</span>
-              <span>2026</span>
+              <span class="cover-year">2026</span>
             </div>
-            <div class="cover-monogram">Beach Quest</div>
           </div>
           <div class="work-body">
             <h3 class="work-title">Beach Quest — VR Conservation Game</h3>
@@ -557,6 +540,15 @@
           <h3 class="display-heading" id="smTitle" style="font-size:2.05rem;">Project</h3>
         </div>
         <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal-gallery" id="smGallery" style="display:none;">
+        <div class="modal-stage">
+          <img id="smStageImg" src="" alt="Project preview">
+        </div>
+        <div class="modal-gallery-bar">
+          <span class="modal-caption" id="smStageCaption"></span>
+          <div class="modal-thumbs" id="smThumbs"></div>
+        </div>
       </div>
       <p id="smSummary" style="color:var(--ink-soft); font-size:0.97rem;"></p>
       <h4 class="modal-subtitle" data-en="My Role" data-id="Peran Saya">My Role</h4>

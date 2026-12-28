@@ -911,13 +911,59 @@ a:hover .ext-icon {
 
 .work-cover {
   position: relative;
-  height: 210px;
-  padding: 22px 24px;
+  height: 224px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   border-bottom: 1px solid var(--glass-border-subtle);
+}
+
+.work-cover.has-photo {
+  padding: 16px 18px;
+}
+
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s var(--ease);
+}
+
+.work-card:hover .cover-photo {
+  transform: scale(1.045);
+}
+
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 26, 36, 0.24) 0%, rgba(16, 26, 36, 0.02) 45%, rgba(16, 26, 36, 0.14) 100%);
+  pointer-events: none;
+}
+
+.work-cover.has-photo .cover-meta {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-year {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.82);
+  color: #16202a;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .cover-year {
+  background: rgba(14, 24, 34, 0.78);
+  color: #eef4f8;
 }
 
 /* Organic sunlit water-glass abstract covers */
@@ -1516,6 +1562,82 @@ textarea.input {
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 18px;
+}
+
+/* Interactive Real Screenshot Gallery inside Modal */
+.modal-gallery {
+  margin-bottom: 18px;
+}
+
+.modal-stage {
+  border-radius: var(--radius-md);
+  background: var(--bg-deep);
+  border: 1px solid var(--glass-border-subtle);
+  overflow: hidden;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.modal-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+.modal-gallery-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.modal-caption {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.modal-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modal-thumb-btn {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border-subtle);
+  background: var(--tag-bg);
+  color: var(--ink-soft);
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-thumb-btn:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.modal-thumb-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .modal-thumb-btn.active {
+  color: #091118;
 }
 
 .modal-close {

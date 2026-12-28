@@ -321,7 +321,13 @@
       },
       tags: ['React Native', 'Expo', 'TypeScript', 'Firebase', 'Gemini Vision'],
       url: 'https://freshia.expo.app',
-      url2: 'https://github.com/callistajb/freshia'
+      url2: 'https://github.com/callistajb/freshia',
+      gallery: [
+        { src: 'assets/projects/freshia-cover.jpg', labelEn: 'Welcome', labelId: 'Beranda Web' },
+        { src: 'assets/projects/freshia-home.jpg', labelEn: 'Home', labelId: 'Home' },
+        { src: 'assets/projects/freshia-scan.jpg', labelEn: 'AI Scan', labelId: 'Scan AI' },
+        { src: 'assets/projects/freshia-result.jpg', labelEn: 'Result', labelId: 'Hasil' }
+      ]
     },
     otomatch: {
       en: {
@@ -351,7 +357,12 @@
         urlLabel: 'Lihat di GitHub →'
       },
       tags: ['Figma', 'Kotlin', 'Android', 'Python ML'],
-      url: 'https://github.com/callistajb/C_OtoMatch'
+      url: 'https://github.com/callistajb/C_OtoMatch',
+      gallery: [
+        { src: 'assets/projects/otomatch-match.jpg', labelEn: 'Smart Match', labelId: 'Smart Match' },
+        { src: 'assets/projects/otomatch-home.jpg', labelEn: 'Marketplace', labelId: 'Katalog' },
+        { src: 'assets/projects/otomatch-detail.jpg', labelEn: 'Car Detail', labelId: 'Detail Mobil' }
+      ]
     },
     dnp: {
       en: {
@@ -411,7 +422,12 @@
         urlLabel: 'Kunjungi GitHub →'
       },
       tags: ['Unity (C#)', 'XR Hands', 'Meta Quest VR'],
-      url: 'https://github.com/callistajb'
+      url: 'https://github.com/callistajb',
+      gallery: [
+        { src: 'assets/projects/beachquest-cover.jpg', labelEn: 'Start Menu', labelId: 'Menu VR' },
+        { src: 'assets/projects/beachquest-clean.jpg', labelEn: 'Beach Clean-Up', labelId: 'Bersih Pantai' },
+        { src: 'assets/projects/beachquest-shark.jpg', labelEn: 'Ocean Scene', labelId: 'Bawah Laut' }
+      ]
     }
   };
 
@@ -424,6 +440,39 @@
   const smTags = document.getElementById('smTags');
   const smLink = document.getElementById('smLink');
   const smLink2 = document.getElementById('smLink2');
+  const smGallery = document.getElementById('smGallery');
+  const smStageImg = document.getElementById('smStageImg');
+  const smStageCaption = document.getElementById('smStageCaption');
+  const smThumbs = document.getElementById('smThumbs');
+
+  function renderGallery(items, title) {
+    if (!smGallery || !smStageImg || !smThumbs) return;
+    if (!items || !items.length) {
+      smGallery.style.display = 'none';
+      return;
+    }
+    smGallery.style.display = 'block';
+    function selectIdx(idx) {
+      const item = items[idx];
+      const lbl = lang === 'id' ? item.labelId : item.labelEn;
+      smStageImg.src = item.src;
+      smStageImg.alt = `${title} — ${lbl}`;
+      if (smStageCaption) smStageCaption.textContent = lbl;
+      smThumbs.querySelectorAll('.modal-thumb-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+    }
+    smThumbs.innerHTML = items
+      .map((item, i) => {
+        const lbl = lang === 'id' ? item.labelId : item.labelEn;
+        return `<button type="button" class="modal-thumb-btn${i === 0 ? ' active' : ''}" data-gidx="${i}">${lbl}</button>`;
+      })
+      .join('');
+    smThumbs.querySelectorAll('.modal-thumb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => selectIdx(Number(btn.getAttribute('data-gidx'))));
+    });
+    selectIdx(0);
+  }
 
   function openStory(id) {
     const entry = stories[id];
@@ -432,6 +481,7 @@
 
     smKicker.textContent = s.kicker;
     smTitle.textContent = s.title;
+    renderGallery(entry.gallery, s.title);
     smSummary.textContent = s.summary;
     smRole.textContent = s.role;
     smPoints.innerHTML = s.points.map((p) => `<li>${p}</li>`).join('');
