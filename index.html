@@ -198,7 +198,30 @@
             <div class="meta-label" data-en="Languages" data-id="Bahasa">Languages</div>
             <div class="meta-value" data-en="Indonesian &amp; English" data-id="Indonesia &amp; Inggris">Indonesian &amp; English</div>
           </div>
+          <div class="detail-row">
+            <div class="meta-label" data-en="Outside Tech" data-id="Di Luar Coding">Outside Tech</div>
+            <div class="meta-value" data-en="Teamwork, mentoring &amp; visual ideas" data-id="Kerja bareng tim, mentoring &amp; eksplorasi visual">Teamwork, mentoring &amp; visual ideas</div>
+          </div>
         </aside>
+      </div>
+
+      <!-- How I Design (3-step glass process strip) -->
+      <div class="process-strip">
+        <div class="process-card glass-surface reveal">
+          <span class="process-num">01</span>
+          <h3 data-en="Understand People" data-id="Dengerin User">Understand People</h3>
+          <p data-en="Start from real everyday friction — listen to how people actually work before sketching a single screen." data-id="Mulai dari masalah yang beneran kejadian — dengerin dulu cara orang pakai aplikasinya sebelum mulai gambar layar.">Start from real everyday friction — listen to how people actually work before sketching a single screen.</p>
+        </div>
+        <div class="process-card glass-surface reveal">
+          <span class="process-num">02</span>
+          <h3 data-en="Prototype in Figma" data-id="Prototype di Figma">Prototype in Figma</h3>
+          <p data-en="Shape a calm flow, clear visual hierarchy, and test clickable prototypes early so nothing feels confusing." data-id="Susun alur yang simpel, rapiin visual hierarchy, lalu coba dulu prototipenya supaya nggak ada bagian yang bikin bingung.">Shape a calm flow, clear visual hierarchy, and test clickable prototypes early so nothing feels confusing.</p>
+        </div>
+        <div class="process-card glass-surface reveal">
+          <span class="process-num">03</span>
+          <h3 data-en="Build &amp; Polish" data-id="Build &amp; Polish">Build &amp; Polish</h3>
+          <p data-en="Turn designs into responsive web or mobile apps with smooth micro-interactions that feel good every day." data-id="Wujudin jadi web atau mobile app yang responsif dengan detail interaksi halus supaya enak dipakai tiap hari.">Turn designs into responsive web or mobile apps with smooth micro-interactions that feel good every day.</p>
+        </div>
       </div>
     </section>
 
@@ -222,13 +245,13 @@
       </div>
 
       <div class="work-grid">
-        <!-- 1. FRESHIA -->
-        <article class="work-card glass-surface reveal" data-category="mobile" data-story="freshia">
+        <!-- 1. FRESHIA (Featured wide card) -->
+        <article class="work-card featured glass-surface reveal" data-category="mobile" data-story="freshia">
           <div class="work-cover has-photo">
             <img src="assets/projects/freshia-cover.jpg" alt="FRESHIA AI Fruit Freshness App live preview" class="cover-photo" loading="lazy">
             <div class="cover-scrim" aria-hidden="true"></div>
             <div class="cover-meta">
-              <span class="cover-pill">Mobile &amp; AI</span>
+              <span class="cover-pill">Mobile &amp; AI · Featured</span>
               <span class="cover-year">2026</span>
             </div>
           </div>
@@ -249,6 +272,34 @@
                 <a href="https://freshia.expo.app" target="_blank" rel="noopener noreferrer" class="text-link ext-link">Live App <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
                 <a href="https://github.com/callistajb/freshia" target="_blank" rel="noopener noreferrer" class="text-link ext-link">GitHub <svg class="ext-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
               </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. RE:Route UI/UX Hackathon -->
+        <article class="work-card glass-surface reveal" data-category="mobile" data-story="reroute">
+          <div class="work-cover has-photo">
+            <img src="assets/projects/reroute-home.jpg" alt="RE:Route UI/UX Hackathon Super-App Dashboard mockup" class="cover-photo" loading="lazy">
+            <div class="cover-scrim" aria-hidden="true"></div>
+            <div class="cover-meta">
+              <span class="cover-pill">UI/UX Hackathon</span>
+              <span class="cover-year">2026</span>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">RE:Route — Career &amp; Finance Super-App</h3>
+            <p class="work-desc" data-en="UI/UX Hackathon (PLAY IT! 2026) concept combining hyperlocal job mapping, personal financial wellness tracking, and proximity networking for young graduates." data-id="Konsep UI/UX Hackathon (PLAY IT! 2026) yang gabungin peta lowongan kerja hyperlocal, financial tracker, dan networking terdekat buat Gen Z &amp; fresh graduates.">
+              UI/UX Hackathon (PLAY IT! 2026) concept combining hyperlocal job mapping, personal financial wellness tracking, and proximity networking for young graduates.
+            </p>
+            <div class="tag-row">
+              <span class="tag">UI/UX Research</span>
+              <span class="tag">Design Thinking</span>
+              <span class="tag">Glassmorphism</span>
+              <span class="tag">Figma</span>
+            </div>
+            <div class="work-footer">
+              <span class="read-more" data-en="Explore mockups →" data-id="Lihat mockup →">Explore mockups →</span>
+              <span class="meta-label">Team CAFein</span>
             </div>
           </div>
         </article>
@@ -542,8 +593,9 @@
         <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
       </div>
       <div class="modal-gallery" id="smGallery" style="display:none;">
-        <div class="modal-stage">
+        <div class="modal-stage" id="smStage" role="button" tabindex="0" aria-label="Zoom preview image">
           <img id="smStageImg" src="" alt="Project preview">
+          <span class="zoom-hint" data-en="Click to zoom" data-id="Klik buat zoom">Click to zoom</span>
         </div>
         <div class="modal-gallery-bar">
           <span class="modal-caption" id="smStageCaption"></span>
@@ -563,6 +615,17 @@
         <button type="button" class="btn btn-glass btn-sm" data-close-modal data-en="Close" data-id="Tutup">Close</button>
       </div>
     </div>
+  </div>
+
+  <!-- ================= FULLSCREEN IMAGE LIGHTBOX ================= -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox-btn lightbox-close" id="lbClose" aria-label="Close">✕</button>
+    <button type="button" class="lightbox-btn lightbox-nav prev" id="lbPrev" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lbImg" src="" alt="Zoomed project preview">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-nav next" id="lbNext" aria-label="Next image">›</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

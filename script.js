@@ -159,13 +159,31 @@
     reveals.forEach((el) => el.classList.add('visible'));
   }
 
-  /* ---------- Soft Water-Light Reflection on Glass Surfaces ---------- */
+  /* ---------- Soft Water-Light Reflection & Subtle 3D Glass Tilt ---------- */
+  const canHoverTilt = !reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   document.querySelectorAll('.glass-surface').forEach((el) => {
+    const tiltEnabled = canHoverTilt && (el.classList.contains('portrait-card') || el.classList.contains('work-card'));
+
     el.addEventListener('mousemove', (e) => {
       const r = el.getBoundingClientRect();
-      el.style.setProperty('--gx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      el.style.setProperty('--gx', x + 'px');
+      el.style.setProperty('--gy', y + 'px');
+
+      if (tiltEnabled) {
+        const rx = ((y / r.height) - 0.5) * -5.5;
+        const ry = ((x / r.width) - 0.5) * 5.5;
+        el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      }
     });
+
+    if (tiltEnabled) {
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    }
   });
 
   /* ---------- Organic Water Caustic & Gentle Ripple Canvas ---------- */
@@ -329,6 +347,41 @@
         { src: 'assets/projects/freshia-result.jpg', labelEn: 'Result', labelId: 'Hasil' }
       ]
     },
+    reroute: {
+      en: {
+        kicker: 'UI/UX Hackathon · PLAY IT! 2026 (Team CAFein)',
+        title: 'RE:Route',
+        role: 'UI/UX Designer & Product Researcher',
+        summary:
+          'A super-app UI/UX concept designed with Team CAFein to help young graduates navigate three everyday hurdles in one calm workspace: finding nearby hyperlocal jobs, tracking monthly finances, and building local professional connections without networking anxiety.',
+        points: [
+          'Applied full Design Thinking — user personas, journey mapping, competitor heuristics, and cognitive-load reduction.',
+          'Designed 3 core modules: a single-pane Home Command Dashboard, an Interactive Hyperlocal Job Map, and a Multi-Tab Profile & Finance Center.',
+          'Balanced glassmorphism visual depth with clear, calm pastel financial indicators.'
+        ],
+        urlLabel: 'Connect on LinkedIn →'
+      },
+      id: {
+        kicker: 'UI/UX Hackathon · PLAY IT! 2026 (Tim CAFein)',
+        title: 'RE:Route',
+        role: 'UI/UX Designer & Product Researcher',
+        summary:
+          'Konsep super-app UI/UX bareng Tim CAFein buat bantu anak muda & fresh graduates di tiga hal sekaligus dalam satu tampilan yang tenang: cari kerja terdekat (hyperlocal), pantau keuangan bulanan, dan bangun koneksi lokal tanpa rasa canggung.',
+        points: [
+          'Pakai proses Design Thinking lengkap — mulai dari user persona, journey map, analisis kompetitor, sampai ngurangin cognitive load di layar.',
+          'Design 3 modul utama: Home Dashboard serba-satu, Interactive Hyperlocal Job Map, dan Profile & Financial Center.',
+          'Menggabungkan estetika glassmorphism dengan warna pastel yang tenang biar data keuangan nggak bikin stres.'
+        ],
+        urlLabel: 'Lihat di LinkedIn →'
+      },
+      tags: ['UI/UX Design', 'Design Thinking', 'Figma', 'Glassmorphism', 'User Research'],
+      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/',
+      gallery: [
+        { src: 'assets/projects/reroute-home.jpg', labelEn: 'Dashboard', labelId: 'Home Dashboard' },
+        { src: 'assets/projects/reroute-map.jpg', labelEn: 'Hyperlocal Map', labelId: 'Peta Lowongan' },
+        { src: 'assets/projects/reroute-profile.jpg', labelEn: 'Profile Center', labelId: 'Profil & Finansial' }
+      ]
+    },
     otomatch: {
       en: {
         kicker: 'UI/UX & Android · ML (2025)',
@@ -441,37 +494,107 @@
   const smLink = document.getElementById('smLink');
   const smLink2 = document.getElementById('smLink2');
   const smGallery = document.getElementById('smGallery');
+  const smStage = document.getElementById('smStage');
   const smStageImg = document.getElementById('smStageImg');
   const smStageCaption = document.getElementById('smStageCaption');
   const smThumbs = document.getElementById('smThumbs');
 
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCaption = document.getElementById('lbCaption');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+
+  let activeGallery = [];
+  let activeGalleryTitle = '';
+  let activeGalleryIdx = 0;
+
+  function selectGalleryIdx(idx) {
+    if (!activeGallery.length) return;
+    activeGalleryIdx = (idx + activeGallery.length) % activeGallery.length;
+    const item = activeGallery[activeGalleryIdx];
+    const lbl = lang === 'id' ? item.labelId : item.labelEn;
+    if (smStageImg) {
+      smStageImg.src = item.src;
+      smStageImg.alt = `${activeGalleryTitle} — ${lbl}`;
+    }
+    if (smStageCaption) smStageCaption.textContent = `${lbl} (${activeGalleryIdx + 1}/${activeGallery.length})`;
+    if (smThumbs) {
+      smThumbs.querySelectorAll('.modal-thumb-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === activeGalleryIdx);
+      });
+    }
+    if (lightbox && lightbox.classList.contains('open') && lbImg) {
+      lbImg.src = item.src;
+      lbImg.alt = `${activeGalleryTitle} — ${lbl}`;
+      if (lbCaption) lbCaption.textContent = `${activeGalleryTitle} · ${lbl} (${activeGalleryIdx + 1}/${activeGallery.length})`;
+    }
+  }
+
+  function openLightbox() {
+    if (!lightbox || !activeGallery.length) return;
+    lightbox.classList.add('open');
+    selectGalleryIdx(activeGalleryIdx);
+  }
+
+  function closeLightbox() {
+    if (lightbox) lightbox.classList.remove('open');
+  }
+
+  if (smStage) {
+    smStage.addEventListener('click', openLightbox);
+    smStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox();
+      }
+    });
+  }
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => selectGalleryIdx(activeGalleryIdx - 1));
+  if (lbNext) lbNext.addEventListener('click', () => selectGalleryIdx(activeGalleryIdx + 1));
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // Touch swipe on modal stage & lightbox
+  [smStage, lightbox].forEach((zone) => {
+    if (!zone) return;
+    let touchX = 0;
+    zone.addEventListener('touchstart', (e) => {
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    zone.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 42) {
+        selectGalleryIdx(activeGalleryIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  });
+
   function renderGallery(items, title) {
     if (!smGallery || !smStageImg || !smThumbs) return;
-    if (!items || !items.length) {
+    activeGallery = items || [];
+    activeGalleryTitle = title || '';
+    activeGalleryIdx = 0;
+    if (!activeGallery.length) {
       smGallery.style.display = 'none';
       return;
     }
     smGallery.style.display = 'block';
-    function selectIdx(idx) {
-      const item = items[idx];
-      const lbl = lang === 'id' ? item.labelId : item.labelEn;
-      smStageImg.src = item.src;
-      smStageImg.alt = `${title} — ${lbl}`;
-      if (smStageCaption) smStageCaption.textContent = lbl;
-      smThumbs.querySelectorAll('.modal-thumb-btn').forEach((b, i) => {
-        b.classList.toggle('active', i === idx);
-      });
-    }
-    smThumbs.innerHTML = items
+    smThumbs.innerHTML = activeGallery
       .map((item, i) => {
         const lbl = lang === 'id' ? item.labelId : item.labelEn;
         return `<button type="button" class="modal-thumb-btn${i === 0 ? ' active' : ''}" data-gidx="${i}">${lbl}</button>`;
       })
       .join('');
     smThumbs.querySelectorAll('.modal-thumb-btn').forEach((btn) => {
-      btn.addEventListener('click', () => selectIdx(Number(btn.getAttribute('data-gidx'))));
+      btn.addEventListener('click', () => selectGalleryIdx(Number(btn.getAttribute('data-gidx'))));
     });
-    selectIdx(0);
+    selectGalleryIdx(0);
   }
 
   function openStory(id) {
@@ -522,7 +645,18 @@
     });
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModals();
+    const lbOpen = lightbox && lightbox.classList.contains('open');
+    const modalOpen = storyModal && storyModal.classList.contains('open');
+    if (e.key === 'Escape') {
+      if (lbOpen) {
+        closeLightbox();
+      } else {
+        closeModals();
+      }
+    } else if ((lbOpen || modalOpen) && activeGallery.length > 1) {
+      if (e.key === 'ArrowRight') selectGalleryIdx(activeGalleryIdx + 1);
+      if (e.key === 'ArrowLeft') selectGalleryIdx(activeGalleryIdx - 1);
+    }
   });
 
   /* ---------- Copy Email & Contact Form ---------- */
