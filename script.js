@@ -310,13 +310,13 @@
         title: 'FRESHIA',
         role: 'Arsitektur Full-Stack, Integrasi AI & Deployment',
         summary:
-          'FRESHIA lahir dari masalah sehari-hari: membeli buah segar lalu lupa hingga terbuang. Dibangun dengan React Native dan Expo, aplikasi ini membantu mengecek kesegaran dengan AI, memantau masa simpan secara offline-first, dan memberi rekomendasi resep.',
+          'FRESHIA berangkat dari hal sederhana yang sering kejadian: beli buah segar, terus kelupaan di kulkas sampai akhirnya terbuang. Dibuat pakai React Native dan Expo, aplikasi ini bantu cek kesegaran buah dengan AI, pantau masa simpannya meski sedang offline, plus kasih ide resep simpel.',
         points: [
-          'Menghubungkan analisis AI vision secara aman melalui rute API server terautentikasi.',
-          'Membangun pencatatan stok offline-first dengan AsyncStorage dan Firebase.',
-          'Menayangkan aplikasi cross-platform yang bisa langsung dicoba di Expo.'
+          'Menghubungkan fitur scan AI vision secara aman lewat rute API server.',
+          'Bikin pencatatan stok buah yang tetap bisa dibuka meski tanpa internet pakai AsyncStorage dan Firebase.',
+          'Deploy aplikasinya supaya bisa langsung dicoba di Expo.'
         ],
-        urlLabel: 'Buka Aplikasi Live →',
+        urlLabel: 'Coba Aplikasinya →',
         url2Label: 'Lihat di GitHub →'
       },
       tags: ['React Native', 'Expo', 'TypeScript', 'Firebase', 'Gemini Vision'],
@@ -348,11 +348,11 @@
         title: 'OtoMatch',
         role: 'UI/UX Designer & Android Developer',
         summary:
-          'Konsep marketplace mobil yang membuat perbandingan kendaraan terasa ringkas — dirancang mulai dari prototipe Figma high-fidelity lalu dibangun dengan Kotlin native dan backend rekomendasi Python.',
+          'Konsep aplikasi marketplace mobil supaya membandingkan spesifikasi kendaraan terasa lebih simpel dan nggak bikin pusing — mulai dari desain prototipe Figma sampai jadi aplikasi Android native pakai Kotlin dan rekomendasi Python.',
         points: [
-          'Merancang prototipe Figma high-fidelity yang menonjolkan navigasi bersih dan perbandingan yang jelas.',
-          'Membangun aplikasi Android native menggunakan Kotlin dan Android Studio.',
-          'Menghubungkan aplikasi dengan layanan Python ML untuk rekomendasi kendaraan.'
+          'Merancang prototipe Figma dengan navigasi yang bersih dan perbandingan mobil yang enak dilihat.',
+          'Mengembangkan aplikasi Android native menggunakan Kotlin di Android Studio.',
+          'Menghubungkan aplikasi ke layanan Python ML untuk rekomendasi mobil yang pas dengan kebutuhan pengguna.'
         ],
         urlLabel: 'Lihat di GitHub →'
       },
@@ -383,11 +383,11 @@
         title: 'PT Dua Naga Perkasa',
         role: 'Project Leader & Full-Stack Developer',
         summary:
-          'Memimpin tim kampus beranggotakan 7 mahasiswa untuk merancang dan membangun website toko online agar pencarian katalog dan pemesanan jadi lebih mudah.',
+          'Di proyek kampus ini saya memimpin tim beranggotakan 7 orang untuk merancang dan bikin website toko online, supaya pelanggan lebih gampang cari produk di katalog dan langsung pesan.',
         points: [
-          'Merancang alur UI/UX serta halaman responsif di Figma.',
-          'Membangun katalog dan alur pemesanan dengan Laravel, PHP, MySQL, dan integrasi WhatsApp.',
-          'Mengkoordinasikan tim dari tahap desain hingga peluncuran.'
+          'Merancang alur UI/UX dan tampilan halaman responsif di Figma.',
+          'Mengembangkan katalog produk dan fitur pemesanan pakai Laravel, PHP, MySQL, serta integrasi WhatsApp.',
+          'Mengatur pembagian kerja tim dari awal desain sampai website-nya siap dipakai.'
         ],
         urlLabel: 'Lihat di GitHub →'
       },
@@ -413,13 +413,13 @@
         title: 'Beach Quest VR',
         role: 'VR Developer',
         summary:
-          'Game VR bersih-bersih pantai 3D interaktif yang dibangun dengan Unity (C#) untuk mendorong kepedulian lingkungan lewat interaksi tangan yang natural.',
+          'Game VR 3D bertema bersih-bersih pantai yang dibuat pakai Unity (C#), tujuannya mengajak pemain peduli lingkungan lewat interaksi tangan yang terasa natural.',
         points: [
-          'Mengimplementasikan mekanik mengambil dan memilah objek dengan Unity XR Interaction Toolkit & XR Hands.',
-          'Menyiapkan build lintas platform untuk Windows PC dan Meta Quest VR.',
-          'Merancang antarmuka spasial VR yang nyaman dilihat.'
+          'Bikin mekanik mengambil dan memilah sampah di VR pakai Unity XR Interaction Toolkit & XR Hands.',
+          'Menyiapkan build game supaya bisa dijalankan di Windows PC maupun headset Meta Quest VR.',
+          'Merancang tampilan menu dan petunjuk di dalam VR supaya tetap nyaman di mata.'
         ],
-        urlLabel: 'Kunjungi GitHub →'
+        urlLabel: 'Lihat GitHub →'
       },
       tags: ['Unity (C#)', 'XR Hands', 'Meta Quest VR'],
       url: 'https://github.com/callistajb',
