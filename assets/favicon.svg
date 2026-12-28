@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="orb" cx="30%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#d7ebf5"/>
+      <stop offset="85%" stop-color="#8cc7db"/>
+      <stop offset="100%" stop-color="#1d6f8a"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1d6f8a" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#orb)" stroke="url(#rim)" stroke-width="2"/>
+  <ellipse cx="23" cy="17" rx="14" ry="7" fill="#ffffff" fill-opacity="0.55" transform="rotate(-16 23 17)"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="28" fill="#16202a" letter-spacing="-1">Cjb</text>
+</svg>

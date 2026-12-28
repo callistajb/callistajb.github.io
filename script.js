@@ -63,14 +63,21 @@
     });
   }
 
-  /* ---------- Navbar Scroll & Active Section ---------- */
+  /* ---------- Navbar Scroll, Reading Progress & Active Section ---------- */
   const navbar = document.getElementById('navbar');
+  const scrollProgress = document.getElementById('scrollProgress');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
 
   function handleScroll() {
     const y = window.scrollY;
     if (navbar) navbar.classList.toggle('scrolled', y > 36);
+
+    if (scrollProgress) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, (y / maxScroll) * 100) : 0;
+      scrollProgress.style.width = pct.toFixed(2) + '%';
+    }
 
     let current = 'home';
     sections.forEach((sec) => {
@@ -138,9 +145,9 @@
 
     const ripples = [];
     const caustics = [
-      { x: w * 0.2, y: h * 0.25, vx: 0.18, vy: 0.12, r: 280 },
-      { x: w * 0.78, y: h * 0.3, vx: -0.15, vy: 0.16, r: 310 },
-      { x: w * 0.55, y: h * 0.78, vx: -0.14, vy: -0.13, r: 290 }
+      { x: w * 0.2, y: h * 0.25, vx: 0.16, vy: 0.11, r: 290 },
+      { x: w * 0.78, y: h * 0.28, vx: -0.14, vy: 0.15, r: 320 },
+      { x: w * 0.55, y: h * 0.78, vx: -0.13, vy: -0.12, r: 300 }
     ];
 
     window.addEventListener('resize', () => {
@@ -153,12 +160,12 @@
       const now = performance.now();
       if (now - lastMoveRipple > 220) {
         lastMoveRipple = now;
-        ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 110, alpha: 0.22, speed: 1.5 });
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 112, alpha: 0.22, speed: 1.5 });
       }
     }, { passive: true });
 
     window.addEventListener('click', (e) => {
-      ripples.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 220, alpha: 0.42, speed: 2.8 });
+      ripples.push({ x: e.clientX, y: e.clientY, r: 6, maxR: 225, alpha: 0.42, speed: 2.7 });
     });
 
     let t = 0;
@@ -167,7 +174,6 @@
       ctx.clearRect(0, 0, w, h);
       const isDark = html.getAttribute('data-theme') === 'dark';
 
-      // Soft drifting water-light caustics
       for (const c of caustics) {
         c.x += c.vx + Math.sin(t + c.r) * 0.15;
         c.y += c.vy + Math.cos(t * 0.8 + c.r) * 0.15;
@@ -181,7 +187,7 @@
           g.addColorStop(0, 'rgba(126, 200, 217, 0.10)');
           g.addColorStop(1, 'rgba(126, 200, 217, 0)');
         } else {
-          g.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.56)');
           g.addColorStop(0.5, 'rgba(164, 212, 234, 0.16)');
           g.addColorStop(1, 'rgba(255, 255, 255, 0)');
         }
@@ -191,7 +197,6 @@
         ctx.fill();
       }
 
-      // Gentle concentric water ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
         rp.r += rp.speed;
@@ -239,67 +244,190 @@
     });
   });
 
-  /* ---------- Project Story Modal ---------- */
+  /* ---------- Bilingual Project Story Modal ---------- */
   const stories = {
     freshia: {
-      kicker: 'Mobile App · AI · 2026',
-      title: 'FRESHIA',
-      role: 'Full-Stack Architecture, AI Pipeline, Backend Proxy & Deployment',
-      summary:
-        'FRESHIA started from a simple everyday frustration: buying fresh fruit, forgetting about it in the fridge, and throwing it away. Built as our Cross Mobile Platform project at UMN, the app lets you check fruit freshness, keep track of remaining shelf life, and get recipe ideas before anything goes to waste.',
-      points: [
-        'Designed the TypeScript & React Native (Expo) architecture along with Firestore security rules.',
-        'Built the Python freshness-analysis pipeline and connected it safely through a backend proxy.',
-        'Handled EAS build pipelines, environment setup, and deployment so the team could ship smoothly.'
-      ],
-      tags: ['TypeScript', 'React Native', 'Python AI', 'Firebase Firestore'],
-      url: 'https://github.com/callistajb/freshia',
-      linkLabel: 'View on GitHub →'
+      en: {
+        kicker: 'Cross-Platform Mobile · AI · Live App (2026)',
+        title: 'FRESHIA',
+        role: 'Full-Stack Architecture, AI Proxy Routes, Offline-First State & EAS Hosting',
+        summary:
+          'FRESHIA started from an everyday frustration: buying fresh fruit, forgetting about it in the fridge, and letting it spoil. Built with React Native & Expo SDK 58, it scans fruit freshness via Gemini Vision and Roboflow, tracks shelf life offline-first, and recommends recipes.',
+        points: [
+          'Built 4 authenticated server API routes connecting Gemini Vision, Roboflow, and Cloudinary with zero client-side secret leaks.',
+          'Engineered Hybrid Offline-First storage with AsyncStorage and Firebase (Auth & Firestore) so users can inspect inventory without internet.',
+          'Verified reliability with 18/18 automated tests passing (80.17% coverage), 0 TypeScript errors, and live deployment on Expo Hosting.'
+        ],
+        urlLabel: 'Open Live App →',
+        url2Label: 'View on GitHub →'
+      },
+      id: {
+        kicker: 'Mobile Cross-Platform · AI · Live App (2026)',
+        title: 'FRESHIA',
+        role: 'Arsitektur Full-Stack, Rute Proxy AI, Offline-First & EAS Hosting',
+        summary:
+          'FRESHIA lahir dari masalah sehari-hari: membeli buah segar lalu lupa hingga terbuang. Dibangun dengan React Native & Expo SDK 58, aplikasi ini mengecek kesegaran buah memakai Gemini Vision dan Roboflow, memantau masa simpan secara offline-first, dan menyarankan resep.',
+        points: [
+          'Membangun 4 rute API server terautentikasi yang menghubungkan Gemini Vision, Roboflow, dan Cloudinary tanpa kebocoran kunci rahasia di sisi klien.',
+          'Merancang penyimpanan Hybrid Offline-First dengan AsyncStorage dan Firebase (Auth & Firestore) agar data tetap dapat diakses tanpa internet.',
+          'Lulus 18/18 tes otomatis (cakupan 80,17%), 0 error TypeScript, dan sudah tayang langsung di Expo Hosting.'
+        ],
+        urlLabel: 'Buka Aplikasi Live →',
+        url2Label: 'Lihat di GitHub →'
+      },
+      tags: ['React Native', 'Expo SDK 58', 'TypeScript', 'Firebase', 'Gemini Vision', 'Roboflow', 'Cloudinary'],
+      url: 'https://freshia.expo.app',
+      url2: 'https://github.com/callistajb/freshia'
     },
-    otomatch: {
-      kicker: 'Android · Machine Learning',
-      title: 'OtoMatch',
-      role: 'Android Developer & ML Integration',
-      summary:
-        'Choosing the right vehicle can be overwhelming when you are comparing dozens of specs. OtoMatch pairs a native Kotlin Android experience with a Python machine learning backend (OtoMatch_ML) to help people narrow down cars that actually fit their needs.',
-      points: [
-        'Built the native Android client in Kotlin using Gradle Kotlin DSL.',
-        'Connected the mobile app with a custom Python ML service for tailored recommendations.',
-        'Packaged clean APK releases and structured the codebase for easy iteration.'
-      ],
-      tags: ['Kotlin', 'Android', 'Python ML', 'Gradle KTS'],
-      url: 'https://github.com/callistajb/C_OtoMatch',
-      linkLabel: 'View on GitHub →'
+    lampbond: {
+      en: {
+        kicker: 'Enterprise Operations · UI/UX & Automation (2026 – Present)',
+        title: 'PT Lampbond Ops Suite (WMS, SFA & MSM)',
+        role: 'Sole In-House Application Developer (Internship → Full Role)',
+        summary:
+          'A suite of three interconnected operational applications — Warehouse Management (WMS), Sales Force Automation (SFA), and Stock Monitoring Module (MSM) — supporting 350+ lighting & wiring SKUs across 8 Indonesian regions.',
+        points: [
+          'Achieved 71% higher perceived ease-of-use and 100% form-clarity approval in SFA field-user surveys by redesigning repetitive forms into a Smart Looping retention model (62.9% user-workflow preference).',
+          'Digitalized Inbound, Inventory, and Outbound warehouse flows with tabbed views, color-coded visual statuses, dynamic location dropdowns, and QR/barcode scan validation.',
+          'Engineered automated cross-period running-balance bots, outlet-level stock cards, role-based security filters, period-based edit locks, and instant PDF delivery notes.'
+        ],
+        urlLabel: 'View on LinkedIn →'
+      },
+      id: {
+        kicker: 'Operasional Enterprise · UI/UX & Otomatisasi (2026 – Sekarang)',
+        title: 'PT Lampbond Ops Suite (WMS, SFA & MSM)',
+        role: 'Sole In-House Application Developer (Magang → Posisi Penuh)',
+        summary:
+          'Rangkaian tiga aplikasi operasional terintegrasi — Warehouse Management (WMS), Sales Force Automation (SFA), dan Stock Monitoring Module (MSM) — yang menopang 350+ SKU perangkat pencahayaan di 8 wilayah Indonesia.',
+        points: [
+          'Meraih 71% peningkatan kemudahan pakai dan 100% persetujuan kejelasan form dalam survei lapangan SFA lewat desain ulang model Smart Looping (pilihan 62,9% pengguna).',
+          'Mendigitalisasi alur Inbound, Inventory, dan Outbound gudang dengan tampilan tab, indikator status berwarna, dropdown lokasi dinamis, dan validasi scan QR/barcode.',
+          'Membangun bot saldo berjalan lintas periode, kartu stok per outlet, filter keamanan berbasis peran, kunci edit periode, serta surat jalan PDF otomatis.'
+        ],
+        urlLabel: 'Lihat di LinkedIn →'
+      },
+      tags: ['Google AppSheet', 'Google Apps Script', 'Google Sheets', 'Usability Surveys', 'QR/Barcode', 'PDF Automation'],
+      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/'
     },
     dnp: {
-      kicker: 'Full-Stack Web · E-Commerce',
-      title: 'PT Dua Naga Perkasa',
-      role: 'Full-Stack Web Developer',
-      summary:
-        'An online store web application created for PT Dua Naga Perkasa so customers can browse products cleanly and place orders online, backed by a structured relational database.',
-      points: [
-        'Developed server-rendered pages and storefront logic with PHP and Laravel Blade.',
-        'Modeled the MySQL database schema (dnp.sql) for products, orders, and user flows.',
-        'Crafted a clean, responsive layout with CSS and JavaScript.'
-      ],
-      tags: ['PHP', 'Laravel Blade', 'MySQL', 'CSS3', 'JavaScript'],
-      url: 'https://github.com/callistajb/PT-Dua-Naga-Perkasa',
-      linkLabel: 'View on GitHub →'
+      en: {
+        kicker: 'Full-Stack Web · B2B E-Commerce (2024 – 2025)',
+        title: 'PT Dua Naga Perkasa',
+        role: 'Project Leader & Full-Stack Developer (Team of 7)',
+        summary:
+          'Led a 7-student team to design, develop, and deploy a full-stack B2B e-commerce platform for an industrial bolt and nut distributor, improving catalog accessibility and streamlining customer inquiries.',
+        points: [
+          'Designed the end-to-end UI/UX flow and 5+ responsive web pages in Figma.',
+          'Built back-end and front-end features with Laravel, PHP, MySQL, and HTML/CSS including a functional WhatsApp API integration for direct order placement.',
+          'Provided 2+ months of solo post-project maintenance, resulting in smooth client adoption.'
+        ],
+        urlLabel: 'View on GitHub →'
+      },
+      id: {
+        kicker: 'Web Full-Stack · E-Commerce B2B (2024 – 2025)',
+        title: 'PT Dua Naga Perkasa',
+        role: 'Project Leader & Full-Stack Developer (Tim 7 Mahasiswa)',
+        summary:
+          'Memimpin tim beranggotakan 7 mahasiswa untuk merancang, mengembangkan, dan men-deploy platform e-commerce B2B bagi distributor baut dan mur industri agar katalog mudah diakses dan pemesanan lebih cepat.',
+        points: [
+          'Merancang alur UI/UX menyeluruh serta 5+ halaman web responsif di Figma.',
+          'Membangun fitur back-end dan front-end dengan Laravel, PHP, MySQL, dan HTML/CSS termasuk integrasi WhatsApp API untuk pemesanan langsung.',
+          'Menangani pemeliharaan pascaproyek secara mandiri selama 2+ bulan hingga diadopsi penuh oleh klien.'
+        ],
+        urlLabel: 'Lihat di GitHub →'
+      },
+      tags: ['Figma', 'Laravel', 'PHP', 'MySQL', 'HTML5 & CSS3', 'WhatsApp API'],
+      url: 'https://github.com/callistajb/PT-Dua-Naga-Perkasa'
     },
-    wms: {
-      kicker: 'Enterprise · Operations',
-      title: 'Warehouse Management System',
-      role: 'Application Developer at PT Lampbond Indonesia',
-      summary:
-        'During my internship — which later grew into my Application Developer role at PT Lampbond Indonesia — I built a Warehouse Management System using Google AppSheet to replace manual stock tracking with a dependable daily workflow.',
-      points: [
-        'Worked directly with warehouse staff to understand how goods move in and out every day.',
-        'Built structured stock logging, quick item lookup, and operational reporting in Google AppSheet.',
-        'Documented the full system design and implementation in my UMN technical report.'
-      ],
-      tags: ['Google AppSheet', 'Inventory Workflows', 'Data Modeling'],
-      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/',
-      linkLabel: 'View on LinkedIn →'
+    otomatch: {
+      en: {
+        kicker: 'Mobile · UI/UX & Machine Learning (2025)',
+        title: 'OtoMatch',
+        role: 'UI/UX Designer, Android Developer & ML Integration',
+        summary:
+          'A C2C car marketplace Android app that turns comparing dozens of vehicle specs into a calm, guided experience — starting from a high-fidelity Figma prototype and powered by a Python ML recommendation service.',
+        points: [
+          'Crafted a high-fidelity Figma prototype focused on clear vehicle comparisons and frictionless browsing.',
+          'Built the native Android client in Kotlin (Android Studio / Gradle KTS).',
+          'Connected the client with a Python machine learning service (OtoMatch_ML) for tailored car matching.'
+        ],
+        urlLabel: 'View on GitHub →'
+      },
+      id: {
+        kicker: 'Mobile · UI/UX & Machine Learning (2025)',
+        title: 'OtoMatch',
+        role: 'UI/UX Designer, Android Developer & Integrasi ML',
+        summary:
+          'Aplikasi marketplace mobil C2C di Android yang membuat perbandingan spesifikasi kendaraan terasa sederhana — dimulai dari prototipe Figma high-fidelity hingga integrasi layanan rekomendasi Python ML.',
+        points: [
+          'Merancang prototipe Figma high-fidelity yang menonjolkan perbandingan mobil yang jelas dan navigasi ringan.',
+          'Membangun aplikasi Android native menggunakan Kotlin (Android Studio / Gradle KTS).',
+          'Menghubungkan klien Android dengan layanan Machine Learning Python (OtoMatch_ML) untuk rekomendasi personal.'
+        ],
+        urlLabel: 'Lihat di GitHub →'
+      },
+      tags: ['Figma', 'Kotlin', 'Android Studio', 'Python ML', 'Gradle KTS'],
+      url: 'https://github.com/callistajb/C_OtoMatch'
+    },
+    beachquest: {
+      en: {
+        kicker: 'Virtual Reality · Interactive 3D (2026)',
+        title: 'Beach Quest VR',
+        role: 'VR Developer & Cross-Target Builder',
+        summary:
+          'An interactive 3D coastal conservation VR game built in Unity (C#) that encourages environmental awareness through tactile hand-tracked beach clean-up mechanics.',
+        points: [
+          'Implemented natural VR grabbing, sorting, and interaction physics using Unity XR Interaction Toolkit & XR Hands.',
+          'Configured cross-target production builds for both Windows PC 64-bit (.exe) and Meta Quest / Android VR (.apk, ARM64/IL2CPP).',
+          'Focused on comfort-first spatial UI and clear visual feedback inside VR.'
+        ],
+        urlLabel: 'Visit GitHub Profile →'
+      },
+      id: {
+        kicker: 'Virtual Reality · 3D Interaktif (2026)',
+        title: 'Beach Quest VR',
+        role: 'VR Developer & Cross-Target Builder',
+        summary:
+          'Game VR konservasi pantai 3D interaktif yang dibangun dengan Unity (C#) untuk mendorong kepedulian lingkungan melalui mekanik bersih-bersih pantai berbasis interaksi tangan.',
+        points: [
+          'Mengimplementasikan mekanik mengambil dan memilah objek VR menggunakan Unity XR Interaction Toolkit & XR Hands.',
+          'Menyiapkan build lintas platform untuk Windows PC 64-bit (.exe) dan Meta Quest / Android VR (.apk, ARM64/IL2CPP).',
+          'Merancang antarmuka spasial VR yang nyaman di mata dengan umpan balik visual yang jelas.'
+        ],
+        urlLabel: 'Kunjungi Profil GitHub →'
+      },
+      tags: ['Unity (C#)', 'XR Interaction Toolkit', 'XR Hands', 'Meta Quest VR', 'ARM64 / IL2CPP'],
+      url: 'https://github.com/callistajb'
+    },
+    security: {
+      en: {
+        kicker: 'AI in Cybersecurity · Cloud Security Analysis (2026)',
+        title: 'Phishing URL Detection & Cloud Security',
+        role: 'ML & Security Analyst (Team of 5)',
+        summary:
+          'A data-driven cybersecurity study analyzing 234K+ phishing URLs with Python, Scikit-learn, and Optuna — grounded in the real-world 0ktapus/Twilio social-engineering incident.',
+        points: [
+          'Trained and tuned phishing-detection models on 234K+ URLs using Scikit-learn and Optuna hyperparameter optimization.',
+          'Authored a 5×5 security risk register and Defense-in-Depth architecture aligned with OWASP and NIST AI RMF.',
+          'Translated technical threat findings into clear, actionable mitigation controls.'
+        ],
+        urlLabel: 'View on LinkedIn →'
+      },
+      id: {
+        kicker: 'AI dalam Keamanan Siber · Analisis Cloud Security (2026)',
+        title: 'Deteksi URL Phishing & Keamanan Cloud',
+        role: 'Analis ML & Keamanan Siber (Tim 5 Orang)',
+        summary:
+          'Studi keamanan siber berbasis data yang menganalisis 234.000+ URL phishing dengan Python, Scikit-learn, dan Optuna — merujuk pada studi kasus insiden 0ktapus/Twilio.',
+        points: [
+          'Melatih dan mengoptimalkan model deteksi phishing pada 234.000+ URL menggunakan Scikit-learn dan Optuna.',
+          'Menyusun risk register 5×5 dan arsitektur Defense-in-Depth yang selaras dengan standar OWASP dan NIST AI RMF.',
+          'Merangkum temuan ancaman teknis menjadi langkah mitigasi yang jelas dan dapat diterapkan.'
+        ],
+        urlLabel: 'Lihat di LinkedIn →'
+      },
+      tags: ['Python', 'Scikit-learn', 'Optuna', 'OWASP', 'NIST AI RMF', 'Risk Register'],
+      url: 'https://www.linkedin.com/in/callista-jasmine-bandono/'
     }
   };
 
@@ -311,18 +439,30 @@
   const smPoints = document.getElementById('smPoints');
   const smTags = document.getElementById('smTags');
   const smLink = document.getElementById('smLink');
+  const smLink2 = document.getElementById('smLink2');
 
   function openStory(id) {
-    const s = stories[id];
-    if (!s || !storyModal) return;
+    const entry = stories[id];
+    if (!entry || !storyModal) return;
+    const s = entry[lang] || entry.en;
+
     smKicker.textContent = s.kicker;
     smTitle.textContent = s.title;
     smSummary.textContent = s.summary;
     smRole.textContent = s.role;
     smPoints.innerHTML = s.points.map((p) => `<li>${p}</li>`).join('');
-    smTags.innerHTML = s.tags.map((t) => `<span class="tag">${t}</span>`).join('');
-    smLink.href = s.url;
-    smLink.textContent = s.linkLabel;
+    smTags.innerHTML = entry.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+    smLink.href = entry.url;
+    smLink.textContent = s.urlLabel;
+
+    if (entry.url2 && smLink2) {
+      smLink2.href = entry.url2;
+      smLink2.textContent = s.url2Label || 'GitHub →';
+      smLink2.style.display = 'inline-flex';
+    } else if (smLink2) {
+      smLink2.style.display = 'none';
+    }
+
     storyModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
